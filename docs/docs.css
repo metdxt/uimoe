@@ -89,7 +89,10 @@ body { margin: 0; min-height: 100vh; }
 }
 .docs-toc__h:first-child { margin-top: 0; }
 
-.docs-section { padding: 28px 0 8px; }
+.docs-main { min-width: 0; }
+.docs-section { padding: 28px 0 8px; min-width: 0; }
+/* long inline code (URLs, imports) must wrap instead of widening the page */
+.docs-section .moe-code { overflow-wrap: anywhere; }
 .docs-section h2 { font-size: var(--moe-text-xl); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .docs-section h2 small { font-family: var(--moe-font-body); font-size: 0.9rem; color: var(--moe-primary-strong); background: var(--moe-primary-soft); padding: 0 12px; border-radius: var(--moe-radius-pill); }
 .docs-section > p { max-width: 70ch; }
@@ -121,9 +124,52 @@ body { margin: 0; min-height: 100vh; }
 .docs-code > summary:hover { background: var(--moe-primary-soft); }
 .docs-code[open] > summary { color: var(--moe-text); }
 
-pre.moe-pre { position: relative; }
-.docs-copy { position: absolute; top: 8px; right: 8px; opacity: 0; transition: opacity var(--moe-dur); }
-pre.moe-pre:hover .docs-copy, .docs-copy:focus-visible { opacity: 1; }
+/* code blocks: the copy button sits in the <pre>'s title bar (2.15em tall,
+   measured from the padding box) instead of straddling the first code line. */
+.docs-pre {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.docs-pre + .docs-pre { margin-top: 14px; }
+.docs-copy {
+  position: absolute;
+  top: calc(var(--moe-border-w) + 5px);
+  right: calc(var(--moe-border-w) + 7px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  font-family: var(--moe-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--moe-text-soft);
+  background: color-mix(in srgb, var(--moe-surface) 82%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--moe-outline) 22%, transparent);
+  border-radius: var(--moe-radius-pill);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--moe-dur-fast), background-color var(--moe-dur-fast),
+    color var(--moe-dur-fast), border-color var(--moe-dur-fast);
+}
+.docs-pre:hover .docs-copy { opacity: 1; }
+.docs-copy:hover,
+.docs-copy:focus-visible {
+  opacity: 1;
+  color: var(--moe-primary-strong);
+  background: var(--moe-surface);
+  border-color: color-mix(in srgb, var(--moe-primary) 60%, transparent);
+}
+.docs-copy:focus-visible { outline: none; box-shadow: var(--moe-ring); }
+.docs-copy[data-copied='true'] {
+  opacity: 1;
+  color: var(--moe-on-primary);
+  background: var(--moe-primary);
+  border-color: var(--moe-primary-strong);
+}
 .tok-tag { color: var(--moe-primary-strong); font-weight: 700; }
 .tok-attr { color: color-mix(in srgb, var(--moe-sora-deep) 80%, var(--moe-text)); }
 .tok-str { color: color-mix(in srgb, var(--moe-mint-deep) 85%, var(--moe-text)); }
@@ -177,7 +223,7 @@ pre.moe-pre:hover .docs-copy, .docs-copy:focus-visible { opacity: 1; }
 }
 
 @media (max-width: 860px) {
-  .docs-layout { grid-template-columns: 1fr; }
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
   .docs-toc { display: none; }
   .docs-nav .moe-navbar__links { display: none; }
 }

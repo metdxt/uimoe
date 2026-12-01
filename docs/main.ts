@@ -53,19 +53,39 @@ for (const demo of $$('.demo:not([data-nocode])')) {
   demo.after(details);
 }
 
-/* ── copy buttons on every <pre> ──────────────────────────── */
+/* ── copy buttons on every <pre> ──────────────────────────────
+   The button lives in a wrapper, not inside the <pre>: the pre scrolls
+   horizontally, and an absolutely-positioned child would scroll away
+   with the code. It sits in the pre's decorative title bar. */
 for (const pre of $$('pre.moe-pre')) {
+  const wrap = document.createElement('div');
+  wrap.className = 'docs-pre';
+  pre.before(wrap);
+  wrap.append(pre);
   const btn = document.createElement('button');
-  btn.className = 'docs-copy moe-btn moe-btn--sm moe-btn--soft';
+  btn.className = 'docs-copy';
   btn.type = 'button';
   btn.textContent = 'copy';
-  btn.addEventListener('click', async (e) => {
-    await navigator.clipboard?.writeText(pre.querySelector('code')?.textContent ?? '');
+  btn.setAttribute('aria-label', 'Copy code');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
+    } catch {
+      /* clipboard blocked (insecure context) — fall back to a selection */
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      getSelection()?.removeAllRanges();
+      getSelection()?.addRange(range);
+    }
     btn.textContent = 'copied ♡';
-    burst(e, { count: 8 });
-    setTimeout(() => (btn.textContent = 'copy'), 1200);
+    btn.dataset.copied = 'true';
+    burst(btn, { count: 8 });
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      delete btn.dataset.copied;
+    }, 1400);
   });
-  pre.append(btn);
+  wrap.append(btn);
 }
 
 /* ── interactive bits ─────────────────────────────────────── */
