@@ -152,3 +152,15 @@ fonts from `/docs/fonts.css`, the stylesheet and the elements module).
 - Extra element attributes: `<moe-sparkles count tone shape seed>`, `<moe-kaomoji mood seed reroll>`, `label` on all SVG elements.
 - Standalone SVGs used as `<img>` cannot load web fonts; pass `fontCss` (an `@font-face` with a data: URL) to embed one.
 - `yoru` uses a soft lavender outline (`#7c68b0`) instead of near-black ink so sticker borders stay visible on the dark sky.
+
+## Dark-theme contract (learned the hard way)
+
+Tone classes must never hard-code a fill. A `.moe-tone-*` rule sets only
+`--moe-primary`, `--moe-primary-strong`, `--moe-primary-soft`, `--moe-on-primary`
+— and each of those must be a `var(--moe-…)` reference to a *raw* token. The `yoru`
+block then overrides every raw `-soft` tint with a dark value, so any component
+built from `--moe-primary-soft` (alerts, soft cards, badges, bubbles) flips
+correctly. `test/tokens.test.ts` enforces this; if you add a tone or a theme,
+keep the rule: every `-soft` token the light theme defines must have a dark
+override in `yoru`, and solid `--moe-primary` fills stay pastel so white text
+on them keeps its contrast in both themes.

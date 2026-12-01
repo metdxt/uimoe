@@ -60,6 +60,10 @@
   --moe-outline: #7c68b0;
   --moe-highlight: rgb(255 255 255 / 0.55);
   --moe-shadow-soft: 0 12px 34px -12px rgb(0 0 0 / 0.6);
+  /* danger stays a solid pastel so white text on fills still reads; only the
+     -soft tint flips dark, for alerts/cards sitting on the night background */
+  --moe-danger-soft: #4a2431;
+  --moe-danger-deep: #ff6b8b;
   --moe-sakura-soft: #4a2c4f;
   --moe-mint-soft: #1f4a42;
   --moe-sora-soft: #22395a;
@@ -74,10 +78,10 @@
 .moe-tone-lemon { --moe-primary: var(--moe-lemon); --moe-primary-strong: var(--moe-lemon-deep); --moe-primary-soft: var(--moe-lemon-soft); --moe-on-primary: #5a4100; }
 .moe-tone-lavender { --moe-primary: var(--moe-lavender); --moe-primary-strong: var(--moe-lavender-deep); --moe-primary-soft: var(--moe-lavender-soft); --moe-on-primary: #fff; }
 .moe-tone-peach { --moe-primary: var(--moe-peach); --moe-primary-strong: var(--moe-peach-deep); --moe-primary-soft: var(--moe-peach-soft); --moe-on-primary: #fff; }
-.moe-tone-success { --moe-primary: var(--moe-mint); --moe-primary-strong: var(--moe-mint-deep); --moe-primary-soft: var(--moe-mint-soft); --moe-on-primary: #fff; }
-.moe-tone-warning { --moe-primary: var(--moe-lemon); --moe-primary-strong: var(--moe-lemon-deep); --moe-primary-soft: var(--moe-lemon-soft); --moe-on-primary: #5a4100; }
-.moe-tone-danger { --moe-primary: #ff6b8b; --moe-primary-strong: #f03e66; --moe-primary-soft: #ffe0e7; --moe-on-primary: #fff; }
-.moe-tone-info { --moe-primary: var(--moe-sora); --moe-primary-strong: var(--moe-sora-deep); --moe-primary-soft: var(--moe-sora-soft); --moe-on-primary: #fff; }
+.moe-tone-success { --moe-primary: var(--moe-success); --moe-primary-strong: var(--moe-success-deep); --moe-primary-soft: var(--moe-success-soft); --moe-on-primary: #fff; }
+.moe-tone-warning { --moe-primary: var(--moe-warning); --moe-primary-strong: var(--moe-warning-deep); --moe-primary-soft: var(--moe-warning-soft); --moe-on-primary: #5a4100; }
+.moe-tone-danger { --moe-primary: var(--moe-danger); --moe-primary-strong: var(--moe-danger-deep); --moe-primary-soft: var(--moe-danger-soft); --moe-on-primary: #fff; }
+.moe-tone-info { --moe-primary: var(--moe-info); --moe-primary-strong: var(--moe-info-deep); --moe-primary-soft: var(--moe-info-soft); --moe-on-primary: #fff; }
 
 /* derived tokens must be re-declared where the primary changes, because
    custom properties resolve var() at the element that declares them */

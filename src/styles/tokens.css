@@ -43,10 +43,18 @@
   --moe-outline: var(--moe-plum);
   --moe-highlight: #fff; /* glossy shine on buttons & tiles */
 
+  --moe-danger-soft: #ffe0e7;
+  --moe-danger-deep: #f03e66;
   --moe-success: var(--moe-mint);
+  --moe-success-deep: var(--moe-mint-deep);
+  --moe-success-soft: var(--moe-mint-soft);
   --moe-warning: var(--moe-lemon);
+  --moe-warning-deep: var(--moe-lemon-deep);
+  --moe-warning-soft: var(--moe-lemon-soft);
   --moe-danger: #ff6b8b;
   --moe-info: var(--moe-sora);
+  --moe-info-deep: var(--moe-sora-deep);
+  --moe-info-soft: var(--moe-sora-soft);
 
   /* ── shape ── */
   --moe-border-w: 2.5px;
