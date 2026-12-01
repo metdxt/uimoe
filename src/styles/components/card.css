@@ -1,0 +1,165 @@
+/* ──────────────────────────────────────────────────────────────
+   card — sticker panels  (っ˘ω˘ς)
+   .moe-card [--soft | --tape | --dotted | --hover | --flat]
+   parts: __media __header __title __body __footer
+   ────────────────────────────────────────────────────────────── */
+
+.moe-card {
+  --_pad: var(--moe-card-pad, var(--moe-space-5));
+  --_shadow: 0 var(--moe-pop-y) 0 0 var(--moe-outline);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--moe-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--_pad);
+  color: var(--moe-text);
+  background-color: var(--moe-surface);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-lg);
+  box-shadow: var(--_shadow);
+}
+a.moe-card {
+  color: inherit;
+  text-decoration: none;
+}
+.moe-card:focus-visible {
+  outline: none;
+  box-shadow: var(--_shadow), var(--moe-ring);
+}
+
+/* ── parts ── */
+.moe-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--moe-space-3);
+  min-width: 0;
+}
+
+.moe-card__title {
+  margin: 0;
+  font-family: var(--moe-font-display);
+  font-size: var(--moe-text-lg);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--moe-text);
+}
+
+.moe-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.moe-card__body > :first-child { margin-top: 0; }
+.moe-card__body > :last-child { margin-bottom: 0; }
+
+.moe-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--moe-space-2);
+  margin-top: auto;
+  padding-top: var(--moe-space-3);
+  border-top: 2px dashed color-mix(in srgb, var(--moe-primary) 55%, transparent);
+}
+
+/* media: bleeds to the edges when it is the first child, otherwise a
+   rounded framed picture inside the padding */
+.moe-card__media {
+  display: block;
+  box-sizing: border-box;
+  max-width: none;
+  width: calc(100% + 2 * var(--_pad));
+  margin: calc(-1 * var(--_pad)) calc(-1 * var(--_pad)) 0;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--moe-surface-2);
+  border-bottom: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: calc(var(--moe-radius-lg) - var(--moe-border-w)) calc(var(--moe-radius-lg) - var(--moe-border-w)) 0 0;
+}
+.moe-card__media:not(:first-child) {
+  width: 100%;
+  margin: 0;
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius);
+}
+.moe-card__media > img,
+.moe-card__media > svg,
+.moe-card__media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── modifiers ── */
+.moe-card--soft {
+  --_shadow: none;
+  background-color: var(--moe-primary-soft);
+  border-color: color-mix(in srgb, var(--moe-primary) 55%, var(--moe-outline));
+}
+.moe-card--soft .moe-card__footer {
+  border-top-color: color-mix(in srgb, var(--moe-primary) 70%, transparent);
+}
+
+.moe-card--flat {
+  --_shadow: none;
+}
+
+.moe-card--dotted {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--moe-primary) 32%, transparent) 1.6px, transparent 2.2px);
+  background-size: 16px 16px;
+  background-position: 4px 4px;
+}
+
+/* washi tape: a translucent striped strip with torn ends */
+.moe-card--tape {
+  margin-top: 0.9em;
+}
+.moe-card--tape::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -0.95em;
+  left: 50%;
+  width: 7.5em;
+  height: 1.75em;
+  translate: -50% 0;
+  rotate: var(--moe-tape-tilt, -3deg);
+  pointer-events: none;
+  opacity: 0.92;
+  background-color: color-mix(in srgb, var(--moe-primary) 50%, #fff);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, #fff 45%, transparent), transparent 40%),
+    repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--moe-primary) 85%, #fff) 0 0.42em,
+      transparent 0.42em 0.84em);
+  clip-path: polygon(
+    0 0, 3% 16%, 0 33%, 3% 50%, 0 66%, 3% 83%, 0 100%,
+    100% 100%, 97% 83%, 100% 66%, 97% 50%, 100% 33%, 97% 16%, 100% 0);
+}
+
+.moe-card--hover {
+  transition:
+    transform var(--moe-dur) var(--moe-ease-bounce),
+    box-shadow var(--moe-dur) var(--moe-ease-soft);
+}
+@media (hover: hover) {
+  .moe-card--hover:hover {
+    --_shadow: 0 calc(var(--moe-pop-y) + 4px) 0 0 var(--moe-outline), var(--moe-shadow-soft);
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  .moe-card--hover.moe-card--soft:hover,
+  .moe-card--hover.moe-card--flat:hover {
+    --_shadow: var(--moe-shadow-soft);
+  }
+}
+.moe-card--hover:active {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-card--hover { transition: none; }
+}

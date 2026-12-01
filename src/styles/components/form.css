@@ -1,0 +1,470 @@
+/* ──────────────────────────────────────────────────────────────
+   form — fields, inputs, hearts & star choices, switches, sliders
+   .moe-field [--error] > .moe-label + control + .moe-hint
+   .moe-input (input / textarea / select)
+   <label class="moe-choice"><input class="moe-check|moe-radio"> text</label>
+   .moe-check [--tick]  .moe-radio  .moe-switch (role="switch")  .moe-range
+   ────────────────────────────────────────────────────────────── */
+
+/* shapes used as masks (colour comes from the background, so tokens apply) */
+.moe-check,
+.moe-radio,
+.moe-switch {
+  --_heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C7 17.2 2 13.2 2 8.6a5 5 0 0 1 10-.6a5 5 0 0 1 10 .6c0 4.6-5 8.6-10 12.4z'/%3E%3C/svg%3E");
+  --_star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.6l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --_tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.6' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ── field stack ── */
+.moe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  min-width: 0;
+}
+
+.moe-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-inline-start: 0.35em;
+  font-family: var(--moe-font-body);
+  font-size: var(--moe-text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--moe-text);
+}
+
+.moe-hint {
+  padding-inline-start: 0.85em;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--moe-text-soft);
+}
+
+.moe-field--error .moe-hint,
+.moe-field:has([aria-invalid='true']) .moe-hint {
+  color: color-mix(in srgb, var(--moe-danger) 75%, var(--moe-text));
+  font-weight: 700;
+}
+
+/* ── text inputs, textarea, select ── */
+.moe-input {
+  --_bd: var(--moe-outline);
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0.55em 1.1em;
+  font-family: var(--moe-font-body);
+  font-size: var(--moe-text-md);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--moe-text);
+  background-color: var(--moe-surface);
+  border: var(--moe-border-w) solid var(--_bd);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: inset 0 3px 0 0 color-mix(in srgb, var(--moe-outline) 10%, transparent);
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    border-color var(--moe-dur-fast) var(--moe-ease-soft),
+    box-shadow var(--moe-dur) var(--moe-ease-soft),
+    background-color var(--moe-dur) var(--moe-ease-soft);
+}
+.moe-input::placeholder {
+  color: var(--moe-text-soft);
+  opacity: 0.75;
+}
+.moe-input:hover {
+  background-color: color-mix(in srgb, var(--moe-surface) 88%, var(--moe-primary-soft));
+}
+.moe-input:focus,
+.moe-input:focus-visible {
+  --_bd: var(--moe-primary-strong);
+  outline: none;
+  background-color: var(--moe-surface);
+  box-shadow:
+    inset 0 3px 0 0 color-mix(in srgb, var(--moe-primary) 14%, transparent),
+    var(--moe-ring);
+}
+
+.moe-input[aria-invalid='true'],
+.moe-field--error .moe-input {
+  --_bd: var(--moe-danger);
+  background-color: color-mix(in srgb, var(--moe-surface) 92%, var(--moe-danger));
+}
+.moe-input[aria-invalid='true']:focus,
+.moe-field--error .moe-input:focus {
+  box-shadow:
+    inset 0 3px 0 0 color-mix(in srgb, var(--moe-danger) 14%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--moe-danger) 35%, transparent);
+}
+
+.moe-input:disabled,
+.moe-input[readonly] {
+  background-color: var(--moe-surface-2);
+}
+.moe-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+textarea.moe-input {
+  min-height: 6.5em;
+  padding: 0.7em 1.1em;
+  border-radius: var(--moe-radius);
+  resize: vertical;
+}
+
+/* select: chubby chevron on a little primary-soft bead */
+select.moe-input {
+  padding-inline-end: 2.9em;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), var(--moe-text) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), var(--moe-text) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    radial-gradient(circle, var(--moe-primary-soft) 0 0.8em, transparent calc(0.8em + 1px));
+  background-size: 0.42em 0.42em, 0.42em 0.42em, 1.9em 1.9em;
+  background-position:
+    calc(100% - 1.38em) 52%,
+    calc(100% - 1.0em) 52%,
+    calc(100% - 0.45em) 50%;
+  background-repeat: no-repeat;
+}
+select.moe-input:is([multiple], [size]:not([size='1'])) {
+  padding-inline-end: 1.1em;
+  border-radius: var(--moe-radius);
+  background-image: none;
+}
+select.moe-input option {
+  color: var(--moe-text);
+  background-color: var(--moe-surface);
+}
+
+/* ── checkbox (heart) & radio (star) ── */
+.moe-check,
+.moe-radio {
+  --_mark: var(--_heart);
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0;
+  font-size: inherit;
+  vertical-align: -0.3em;
+  color: var(--moe-on-primary);
+  background-color: var(--moe-surface);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 0.42em;
+  box-shadow:
+    0 2px 0 0 var(--moe-outline),
+    inset 0 2px 0 0 color-mix(in srgb, var(--moe-outline) 12%, transparent);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    transform var(--moe-dur) var(--moe-ease-bounce),
+    background-color var(--moe-dur-fast) var(--moe-ease-soft);
+}
+.moe-radio {
+  --_mark: var(--_star);
+  border-radius: 50%;
+}
+.moe-check--tick {
+  --_mark: var(--_tick);
+}
+
+.moe-check::before,
+.moe-radio::before {
+  content: '';
+  display: block;
+  width: 0.82em;
+  height: 0.82em;
+  background-color: currentColor;
+  -webkit-mask: var(--_mark) center / contain no-repeat;
+  mask: var(--_mark) center / contain no-repeat;
+  transform: scale(0) rotate(-40deg);
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+.moe-radio::before {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.moe-check:checked,
+.moe-check:indeterminate,
+.moe-radio:checked {
+  background-color: var(--moe-primary);
+  background-image: radial-gradient(0.2em 0.1em at 32% 24%, var(--moe-highlight) 80%, transparent 100%);
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+}
+.moe-check:checked::before,
+.moe-radio:checked::before {
+  transform: scale(1) rotate(0deg);
+}
+.moe-check:indeterminate::before {
+  width: 0.6em;
+  height: 0.2em;
+  border-radius: var(--moe-radius-pill);
+  -webkit-mask: none;
+  mask: none;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .moe-check:hover,
+  .moe-radio:hover,
+  .moe-choice:hover > :is(.moe-check, .moe-radio) {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+.moe-check:active,
+.moe-radio:active {
+  transform: scale(0.88);
+}
+
+.moe-check:focus-visible,
+.moe-radio:focus-visible {
+  outline: none;
+  box-shadow: 0 2px 0 0 var(--moe-outline), var(--moe-ring);
+}
+
+.moe-check[aria-invalid='true'],
+.moe-radio[aria-invalid='true'] {
+  border-color: var(--moe-danger);
+}
+
+.moe-check:disabled,
+.moe-radio:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+/* label wrapper */
+.moe-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 1.75em;
+  line-height: 1.4;
+  color: var(--moe-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.moe-choice:has(:disabled) {
+  cursor: not-allowed;
+  color: var(--moe-text-soft);
+}
+.moe-choice:has(:disabled) > :is(.moe-check, .moe-radio, .moe-switch) {
+  transform: none;
+}
+
+/* ── switch: pill track + knob with a tiny face ── */
+.moe-switch {
+  --_w: 3.3em;
+  --_h: 1.95em;
+  --_gap: 3px;
+  --_k: calc(var(--_h) - 2 * var(--moe-border-w) - 2 * var(--_gap));
+  --_travel: calc(var(--_w) - 2 * var(--moe-border-w) - 2 * var(--_gap) - var(--_k));
+  --_ink: var(--moe-plum);
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_w);
+  height: var(--_h);
+  margin: 0;
+  font-size: inherit;
+  vertical-align: middle;
+  background-color: var(--moe-surface-2);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: inset 0 3px 0 0 color-mix(in srgb, var(--moe-outline) 14%, transparent);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--moe-dur) var(--moe-ease-soft);
+}
+
+/* knob: sleepy face (–.–) when off, happy blushing face when on */
+.moe-switch::before {
+  content: '';
+  position: absolute;
+  top: var(--_gap);
+  left: var(--_gap);
+  box-sizing: border-box;
+  width: var(--_k);
+  height: var(--_k);
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+  background:
+    /* eyes: closed lines */
+    linear-gradient(var(--_ink), var(--_ink)) 27% 46% / 22% 9% no-repeat,
+    linear-gradient(var(--_ink), var(--_ink)) 73% 46% / 22% 9% no-repeat,
+    /* mouth: tiny o */
+    radial-gradient(circle, var(--_ink) 0 40%, transparent 55%) 50% 74% / 18% 18% no-repeat,
+    radial-gradient(circle at 32% 28%, #fff 0 18%, transparent 19%),
+    #fff;
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+  transition:
+    translate var(--moe-dur-slow) var(--moe-ease-bounce),
+    rotate var(--moe-dur-slow) var(--moe-ease-bounce);
+}
+.moe-switch:checked {
+  background-color: var(--moe-primary);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 30%, transparent), transparent 60%);
+}
+.moe-switch:checked::before {
+  translate: var(--_travel) 0;
+  rotate: 360deg;
+  background:
+    /* eyes: happy dots */
+    radial-gradient(circle, var(--_ink) 0 45%, transparent 58%) 27% 42% / 22% 22% no-repeat,
+    radial-gradient(circle, var(--_ink) 0 45%, transparent 58%) 73% 42% / 22% 22% no-repeat,
+    /* mouth: little smile (lower half of a ring) */
+    radial-gradient(circle at 50% 0, transparent 0 34%, var(--_ink) 38% 68%, transparent 74%) 50% 70% / 30% 18% no-repeat,
+    /* blush */
+    radial-gradient(closest-side, color-mix(in srgb, var(--moe-primary) 70%, #fff) 0 70%, transparent 100%) 6% 68% / 26% 18% no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--moe-primary) 70%, #fff) 0 70%, transparent 100%) 94% 68% / 26% 18% no-repeat,
+    #fff;
+}
+/* a small heart pops up on the empty side of the track when on */
+.moe-switch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.5em;
+  width: 0.7em;
+  height: 0.7em;
+  margin-top: -0.35em;
+  background-color: var(--moe-on-primary);
+  -webkit-mask: var(--_heart) center / contain no-repeat;
+  mask: var(--_heart) center / contain no-repeat;
+  transform: scale(0);
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+.moe-switch:checked::after {
+  transform: scale(1);
+  transition-delay: 120ms;
+}
+.moe-switch:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 3px 0 0 color-mix(in srgb, var(--moe-outline) 14%, transparent),
+    var(--moe-ring);
+}
+@media (hover: hover) {
+  .moe-switch:hover::before,
+  .moe-choice:hover > .moe-switch::before {
+    scale: 1.06;
+  }
+}
+.moe-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── range: candy-striped track + round gummy thumb ──
+   Set style="--moe-range-pct: 40%" (e.g. from an input listener) to show
+   the filled portion in WebKit; Firefox fills natively. */
+.moe-range {
+  --_track: 0.8em;
+  --_thumb: 1.5em;
+  --_pct: var(--moe-range-pct, 100%);
+  --_candy: repeating-linear-gradient(-45deg,
+    var(--moe-primary) 0 6px,
+    color-mix(in srgb, var(--moe-primary) 50%, #fff) 6px 12px);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--_thumb) + 8px);
+  margin: 0;
+  font-size: inherit;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.moe-range:focus { outline: none; }
+
+.moe-range::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: var(--_track);
+  background:
+    linear-gradient(to right, transparent var(--_pct), var(--moe-surface-2) var(--_pct)),
+    var(--_candy);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: inset 0 2px 0 0 color-mix(in srgb, var(--moe-outline) 18%, transparent);
+}
+.moe-range::-moz-range-track {
+  box-sizing: border-box;
+  height: var(--_track);
+  background: var(--moe-surface-2);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+}
+.moe-range::-moz-range-progress {
+  box-sizing: border-box;
+  height: var(--_track);
+  background: var(--_candy);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+}
+
+.moe-range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  margin-top: calc((var(--_track) - 2 * var(--moe-border-w) - var(--_thumb)) / 2);
+  background:
+    radial-gradient(0.22em 0.12em at 36% 26%, #fff 80%, transparent 100%),
+    radial-gradient(circle, var(--moe-primary) 0 26%, transparent 29%),
+    var(--moe-surface);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+.moe-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  background:
+    radial-gradient(0.22em 0.12em at 36% 26%, #fff 80%, transparent 100%),
+    radial-gradient(circle, var(--moe-primary) 0 26%, transparent 29%),
+    var(--moe-surface);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+.moe-range:hover::-webkit-slider-thumb { transform: scale(1.12) rotate(-8deg); }
+.moe-range:hover::-moz-range-thumb { transform: scale(1.12) rotate(-8deg); }
+.moe-range:active::-webkit-slider-thumb { transform: scale(0.94); }
+.moe-range:active::-moz-range-thumb { transform: scale(0.94); }
+.moe-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 2px 0 0 var(--moe-outline), var(--moe-ring); }
+.moe-range:focus-visible::-moz-range-thumb { box-shadow: 0 2px 0 0 var(--moe-outline), var(--moe-ring); }
+.moe-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-input,
+  .moe-check, .moe-check::before,
+  .moe-radio, .moe-radio::before,
+  .moe-switch, .moe-switch::before, .moe-switch::after {
+    transition: none;
+  }
+  .moe-switch:checked::before { rotate: none; }
+  .moe-range::-webkit-slider-thumb { transition: none; }
+  .moe-range::-moz-range-thumb { transition: none; }
+}

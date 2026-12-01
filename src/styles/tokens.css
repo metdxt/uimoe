@@ -1,0 +1,87 @@
+/* ──────────────────────────────────────────────────────────────
+   uimoe · design tokens  (｡•̀ᴗ-)✧
+   Every component reads ONLY these custom properties, so a theme
+   or a tone is just a block of variable overrides.
+   ────────────────────────────────────────────────────────────── */
+
+:root,
+[data-moe-theme] {
+  /* ── raw pastel palette ── */
+  --moe-sakura: #ff8fbf;
+  --moe-sakura-deep: #ff4f9a;
+  --moe-sakura-soft: #ffe1ef;
+  --moe-mint: #5fd8b4;
+  --moe-mint-deep: #1fb48a;
+  --moe-mint-soft: #d8f8ee;
+  --moe-sora: #6ec3ff;
+  --moe-sora-deep: #2f9bf0;
+  --moe-sora-soft: #ddf1ff;
+  --moe-lemon: #ffd84d;
+  --moe-lemon-deep: #f0b400;
+  --moe-lemon-soft: #fff6cf;
+  --moe-lavender: #b99bff;
+  --moe-lavender-deep: #8a63f5;
+  --moe-lavender-soft: #efe7ff;
+  --moe-peach: #ffaa80;
+  --moe-peach-deep: #ff7a45;
+  --moe-peach-soft: #ffeadf;
+  --moe-cream: #fffaf5;
+  --moe-plum: #5b3a5e; /* the "ink": outlines + text, never pure black */
+
+  /* ── semantic colours (themes override these) ── */
+  --moe-primary: var(--moe-sakura);
+  --moe-primary-strong: var(--moe-sakura-deep);
+  --moe-primary-soft: var(--moe-sakura-soft);
+  --moe-on-primary: #fff;
+
+  --moe-bg: #fff6fa;
+  --moe-bg-pattern: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--moe-primary) 22%, transparent) 1.5px, transparent 0);
+  --moe-surface: #ffffff;
+  --moe-surface-2: #fff0f6;
+  --moe-text: var(--moe-plum);
+  --moe-text-soft: color-mix(in srgb, var(--moe-plum) 68%, #fff);
+  --moe-outline: var(--moe-plum);
+  --moe-highlight: #fff; /* glossy shine on buttons & tiles */
+
+  --moe-success: var(--moe-mint);
+  --moe-warning: var(--moe-lemon);
+  --moe-danger: #ff6b8b;
+  --moe-info: var(--moe-sora);
+
+  /* ── shape ── */
+  --moe-border-w: 2.5px;
+  --moe-radius-sm: 10px;
+  --moe-radius: 18px;
+  --moe-radius-lg: 28px;
+  --moe-radius-pill: 999px;
+
+  /* ── depth: "sticker" hard shadow + fluffy soft shadow ── */
+  --moe-pop-y: 4px;
+  --moe-shadow-pop: 0 var(--moe-pop-y) 0 0 var(--moe-outline);
+  --moe-shadow-soft: 0 10px 30px -12px color-mix(in srgb, var(--moe-primary-strong) 45%, transparent);
+  --moe-ring: 0 0 0 4px color-mix(in srgb, var(--moe-primary) 40%, transparent);
+
+  /* ── type ── */
+  --moe-font-display: 'Mochiy Pop One', 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', 'Varela Round', system-ui, sans-serif;
+  --moe-font-body: 'M PLUS Rounded 1c', 'Nunito', 'Hiragino Maru Gothic ProN', 'Quicksand', system-ui, sans-serif;
+  --moe-font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace;
+  --moe-text-sm: 0.875rem;
+  --moe-text-md: 1rem;
+  --moe-text-lg: 1.25rem;
+  --moe-text-xl: 1.75rem;
+
+  /* ── spacing ── */
+  --moe-space-1: 4px;
+  --moe-space-2: 8px;
+  --moe-space-3: 12px;
+  --moe-space-4: 16px;
+  --moe-space-5: 24px;
+  --moe-space-6: 36px;
+
+  /* ── motion ── */
+  --moe-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --moe-ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --moe-dur-fast: 120ms;
+  --moe-dur: 220ms;
+  --moe-dur-slow: 480ms;
+}

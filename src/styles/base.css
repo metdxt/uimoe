@@ -1,0 +1,90 @@
+/* ──────────────────────────────────────────────────────────────
+   Base — opt-in page styling. Add class="moe" to <body> (or any
+   wrapper) to get the moe background, fonts and element defaults.
+   Components never depend on .moe being present.
+   ────────────────────────────────────────────────────────────── */
+
+.moe {
+  background-color: var(--moe-bg);
+  background-image: var(--moe-bg-pattern);
+  background-size: 22px 22px;
+  color: var(--moe-text);
+  font-family: var(--moe-font-body);
+  font-size: var(--moe-text-md);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--moe-primary);
+}
+
+.moe ::selection {
+  background: var(--moe-primary);
+  color: var(--moe-on-primary);
+}
+
+.moe :where(h1, h2, h3, h4) {
+  font-family: var(--moe-font-display);
+  font-weight: 400; /* display fonts are already chunky */
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5em;
+}
+
+.moe :where(a) {
+  color: var(--moe-primary-strong);
+  text-decoration: underline wavy color-mix(in srgb, var(--moe-primary) 55%, transparent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.moe :where(a:hover) {
+  text-decoration-color: var(--moe-primary-strong);
+}
+
+.moe :where(:focus-visible) {
+  outline: none;
+  box-shadow: var(--moe-ring);
+}
+
+.moe :where(code, kbd, samp, pre) {
+  font-family: var(--moe-font-mono);
+  font-size: 0.9em;
+}
+
+.moe :where(hr) {
+  border: none;
+  border-top: var(--moe-border-w) dashed color-mix(in srgb, var(--moe-primary) 60%, transparent);
+  margin: var(--moe-space-5) 0;
+}
+
+/* cute scrollbars */
+.moe {
+  scrollbar-color: var(--moe-primary) var(--moe-surface-2);
+}
+.moe ::-webkit-scrollbar { width: 12px; height: 12px; }
+.moe ::-webkit-scrollbar-track { background: var(--moe-surface-2); }
+.moe ::-webkit-scrollbar-thumb {
+  background: var(--moe-primary);
+  border: 3px solid var(--moe-surface-2);
+  border-radius: 99px;
+}
+
+/* ── utilities ── */
+.moe-display { font-family: var(--moe-font-display); font-weight: 400; }
+.moe-text-soft { color: var(--moe-text-soft); }
+.moe-stack { display: flex; flex-direction: column; gap: var(--moe-gap, var(--moe-space-3)); }
+.moe-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--moe-gap, var(--moe-space-3)); }
+.moe-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe *, .moe *::before, .moe *::after,
+  [class^='moe-'], [class^='moe-']::before, [class^='moe-']::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

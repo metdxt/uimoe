@@ -1,0 +1,203 @@
+/* ──────────────────────────────────────────────────────────────
+   badge — little pills, chips, status dots & stickers  ☆
+   .moe-badge [--soft | --outline]
+   .moe-chip (+ <button class="moe-chip__remove">)
+   .moe-dot [--pulse]
+   .moe-sticker (style="--tilt: 6deg")
+   ────────────────────────────────────────────────────────────── */
+
+/* ── badge ── */
+.moe-badge {
+  --_bg: var(--moe-primary);
+  --_fg: var(--moe-on-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  box-sizing: border-box;
+  padding: 0.12em 0.7em;
+  vertical-align: 0.1em;
+  font-family: var(--moe-font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--_fg);
+  text-shadow: var(--_tshadow, 0 1px 0 color-mix(in srgb, var(--moe-primary-strong) 75%, var(--moe-outline)));
+  background-color: var(--_bg);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 35%, transparent), transparent 60%);
+  border: 2px solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+}
+.moe-badge--soft {
+  --_tshadow: none;
+  --_bg: var(--moe-primary-soft);
+  --_fg: color-mix(in srgb, var(--moe-primary-strong) 55%, var(--moe-text));
+}
+.moe-badge--outline {
+  --_tshadow: none;
+  --_bg: var(--moe-surface);
+  --_fg: var(--moe-text);
+  background-image: none;
+}
+
+/* ── chip ── */
+.moe-chip {
+  --_bg: var(--moe-surface);
+  --_fg: var(--moe-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  min-height: 2.2em;
+  padding: 0.25em 0.95em;
+  vertical-align: middle;
+  font-family: var(--moe-font-body);
+  font-size: var(--moe-text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--_fg);
+  background-color: var(--_bg);
+  border: 2px solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: 0 3px 0 0 var(--moe-outline);
+  transition: background-color var(--moe-dur) var(--moe-ease-soft), transform var(--moe-dur-fast) var(--moe-ease-bounce);
+}
+.moe-chip:has(> .moe-chip__remove) {
+  padding-inline-end: 0.3em;
+}
+/* chips can be toggles: <button class="moe-chip" aria-pressed="true"> */
+button.moe-chip {
+  appearance: none;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  button.moe-chip:hover,
+  a.moe-chip:hover {
+    transform: translateY(-1px) rotate(-1deg);
+  }
+}
+.moe-chip:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+  --_bg: var(--moe-primary);
+  --_fg: var(--moe-on-primary);
+}
+.moe-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 0 0 var(--moe-outline), var(--moe-ring);
+}
+.moe-chip > img {
+  width: 1.5em;
+  height: 1.5em;
+  margin-inline-start: -0.55em;
+  border-radius: 50%;
+  border: 2px solid var(--moe-outline);
+  object-fit: cover;
+}
+
+.moe-chip__remove {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.55em;
+  height: 1.55em;
+  margin: 0;
+  padding: 0;
+  font: 800 1em/1 var(--moe-font-body);
+  color: var(--moe-text);
+  background: var(--moe-primary-soft);
+  border: 1.5px solid color-mix(in srgb, var(--moe-outline) 55%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--moe-dur) var(--moe-ease-bounce), background-color var(--moe-dur-fast) linear;
+}
+.moe-chip__remove:empty::before {
+  content: '×';
+}
+.moe-chip__remove:hover {
+  color: var(--moe-on-primary);
+  background: var(--moe-primary);
+  border-color: var(--moe-outline);
+  transform: rotate(90deg) scale(1.08);
+}
+.moe-chip__remove:focus-visible {
+  outline: none;
+  box-shadow: var(--moe-ring);
+}
+
+/* ── status dot ── */
+.moe-dot {
+  --_c: var(--moe-primary);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 0.75em;
+  height: 0.75em;
+  vertical-align: 0.05em;
+  background: var(--_c);
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+}
+.moe-dot--pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--_c);
+  opacity: 0.6;
+  z-index: -1;
+  animation: moe-dot-pulse 1.6s var(--moe-ease-soft) infinite;
+}
+.moe-dot--pulse {
+  isolation: isolate;
+}
+@keyframes moe-dot-pulse {
+  0% { transform: scale(1); opacity: 0.65; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ── sticker: a label slapped on at an angle ── */
+.moe-sticker {
+  --_tilt: var(--tilt, var(--moe-tilt, -6deg));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  box-sizing: border-box;
+  padding: 0.3em 0.9em;
+  vertical-align: middle;
+  font-family: var(--moe-font-display);
+  font-size: var(--moe-text-sm);
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--moe-on-primary);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--moe-primary-strong) 70%, var(--moe-outline));
+  background-color: var(--moe-primary);
+  background-image:
+    radial-gradient(0.32em 0.13em at 0.62em 0.36em, var(--moe-highlight) 85%, transparent 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 35%, transparent), transparent 60%);
+  /* white die-cut edge, then the ink outline, then the pop shadow */
+  border: 3px solid #fff;
+  border-radius: var(--moe-radius);
+  box-shadow:
+    0 0 0 var(--moe-border-w) var(--moe-outline),
+    1px calc(var(--moe-pop-y) + 1px) 0 var(--moe-border-w) var(--moe-outline);
+  rotate: var(--_tilt);
+  transition: rotate var(--moe-dur) var(--moe-ease-bounce), scale var(--moe-dur) var(--moe-ease-bounce);
+}
+@media (hover: hover) {
+  .moe-sticker:hover {
+    rotate: calc(var(--_tilt) * -0.5);
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-dot--pulse::after { animation: none; opacity: 0; }
+  .moe-chip, .moe-chip__remove, .moe-sticker { transition: none; }
+}

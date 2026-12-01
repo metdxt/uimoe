@@ -1,0 +1,276 @@
+/* ──────────────────────────────────────────────────────────────
+   Custom elements (<moe-counter>, <moe-logo>, <moe-neko>,
+   <moe-status>, <moe-sparkles>, <moe-kaomoji>) + fx (toast, burst).
+   Light DOM: the elements render inline SVG that already uses
+   --moe-* colours, so this file is mostly layout + motion.
+   ────────────────────────────────────────────────────────────── */
+
+:where(moe-counter, moe-logo, moe-neko, moe-status) {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: middle;
+}
+:where(moe-counter, moe-logo, moe-neko, moe-status) > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── counter ── */
+moe-counter > svg {
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+moe-counter:hover > svg {
+  transform: translateY(-1px) rotate(-0.6deg);
+}
+
+/* ── logo: letters hop in a wave on hover, deco twinkles idly ── */
+.moe-logo__l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+moe-logo:hover .moe-logo__l {
+  animation: moe-el-hop 560ms var(--moe-ease-bounce) calc(var(--i, 0) * 55ms) both;
+}
+.moe-logo__deco > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moe-el-twinkle 2.6s var(--moe-ease-soft) calc(var(--i, 0) * -0.7s) infinite;
+}
+
+@keyframes moe-el-hop {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-7%) scale(1.03, 0.97); }
+  70% { transform: translateY(1%) scale(0.98, 1.02); }
+}
+@keyframes moe-el-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.8) rotate(12deg); opacity: 0.75; }
+}
+
+/* ── neko ── */
+.moe-neko__tail {
+  transform-box: fill-box;
+  transform-origin: 0% 90%;
+  animation: moe-el-wag 2.4s var(--moe-ease-soft) infinite;
+}
+.moe-neko__deco {
+  animation: moe-el-float 3s var(--moe-ease-soft) infinite;
+}
+moe-neko > svg {
+  transform-origin: 50% 92%;
+}
+moe-neko:hover > svg {
+  animation: moe-el-jelly 600ms var(--moe-ease-bounce);
+}
+
+@keyframes moe-el-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes moe-el-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes moe-el-jelly {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.9); }
+  55% { transform: scale(0.95, 1.06); }
+  75% { transform: scale(1.02, 0.98); }
+}
+
+/* ── status ── */
+moe-status {
+  display: block;
+  margin-inline: auto;
+  width: fit-content;
+}
+moe-status .moe-status__neko {
+  animation: moe-el-bob 3.2s var(--moe-ease-soft) infinite;
+}
+@keyframes moe-el-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+/* ── sparkles ── */
+moe-sparkles {
+  position: relative;
+  display: inline-block;
+}
+.moe-sparkles__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.moe-sparkles__s {
+  position: absolute;
+  width: var(--s, 16px);
+  height: var(--s, 16px);
+  margin: calc(var(--s, 16px) / -2) 0 0 calc(var(--s, 16px) / -2);
+  overflow: visible;
+  animation: moe-el-sparkle var(--t, 2s) ease-in-out var(--d, 0s) infinite both;
+}
+@keyframes moe-el-sparkle {
+  0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1) rotate(25deg); opacity: 1; }
+}
+
+/* ── kaomoji ── */
+moe-kaomoji {
+  display: inline-block;
+  font-family: var(--moe-font-body);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--moe-primary-strong);
+}
+moe-kaomoji[reroll] {
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--moe-dur-fast) var(--moe-ease-bounce);
+}
+moe-kaomoji[reroll]:hover {
+  transform: rotate(-4deg) scale(1.06);
+}
+moe-kaomoji[reroll]:active {
+  transform: scale(0.94);
+}
+
+/* ── toast ── */
+.moe-toaster {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--moe-space-2);
+  padding: var(--moe-space-4);
+  width: max-content;
+  max-width: min(440px, 100vw);
+  pointer-events: none;
+}
+.moe-toaster[data-pos='bottom'] { left: 50%; bottom: 0; transform: translateX(-50%); align-items: center; }
+.moe-toaster[data-pos='top'] { left: 50%; top: 0; transform: translateX(-50%); align-items: center; }
+.moe-toaster[data-pos='bottom-right'] { right: 0; bottom: 0; align-items: flex-end; }
+.moe-toaster[data-pos='top-right'] { right: 0; top: 0; align-items: flex-end; }
+.moe-toaster[data-pos='bottom-left'] { left: 0; bottom: 0; align-items: flex-start; }
+.moe-toaster[data-pos='top-left'] { left: 0; top: 0; align-items: flex-start; }
+
+.moe-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--moe-space-2);
+  max-width: 100%;
+  padding: 8px 8px 8px 9px;
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-lg);
+  background: color-mix(in srgb, var(--moe-primary-soft) 55%, var(--moe-surface));
+  color: var(--moe-text);
+  box-shadow: var(--moe-shadow-pop), var(--moe-shadow-soft);
+  font-family: var(--moe-font-body);
+  font-size: var(--moe-text-md);
+  font-weight: 700;
+  line-height: 1.4;
+  animation: moe-el-toast-in 380ms var(--moe-ease-bounce) both;
+}
+.moe-toaster[data-pos^='top'] .moe-toast { animation-name: moe-el-toast-in-top; }
+.moe-toast.is-leaving {
+  animation: moe-el-toast-out 240ms var(--moe-ease-soft) forwards;
+  pointer-events: none;
+}
+.moe-toast__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+  background: var(--moe-primary);
+  color: var(--moe-on-primary);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--moe-highlight) 55%, transparent);
+  font-family: var(--moe-font-display);
+  font-size: 15px;
+  line-height: 1;
+}
+.moe-toast__msg {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 2px 6px;
+  overflow-wrap: anywhere;
+}
+.moe-toast__close {
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--moe-text-soft);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--moe-dur-fast), color var(--moe-dur-fast), transform var(--moe-dur-fast) var(--moe-ease-bounce);
+}
+.moe-toast__close:hover {
+  background: var(--moe-primary-soft);
+  color: var(--moe-text);
+  transform: rotate(90deg);
+}
+.moe-toast__close:focus-visible {
+  outline: none;
+  box-shadow: var(--moe-ring);
+}
+
+@keyframes moe-el-toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes moe-el-toast-in-top {
+  from { opacity: 0; transform: translateY(-16px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes moe-el-toast-out {
+  to { opacity: 0; transform: scale(0.85); }
+}
+
+/* ── burst ── */
+.moe-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  overflow: hidden;
+  pointer-events: none;
+}
+.moe-burst__p {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+}
+.moe-burst__p > svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ── reduced motion: keep everything visible and still ── */
+@media (prefers-reduced-motion: reduce) {
+  .moe-logo__l,
+  .moe-logo__deco > *,
+  .moe-neko__tail,
+  .moe-neko__deco,
+  moe-status .moe-status__neko,
+  .moe-sparkles__s,
+  moe-neko:hover > svg,
+  moe-logo:hover .moe-logo__l {
+    animation: none !important;
+  }
+  .moe-sparkles__s { opacity: 1; }
+}

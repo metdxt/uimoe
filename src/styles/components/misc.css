@@ -1,0 +1,382 @@
+/* ──────────────────────────────────────────────────────────────
+   misc — avatar, divider, kbd/code/pre, table, marker, gradient text,
+   animation utilities  ✿
+   ────────────────────────────────────────────────────────────── */
+
+/* ── avatar ── */
+.moe-avatar {
+  --_size: var(--moe-avatar-size, 3rem);
+  --_status: var(--moe-avatar-status, var(--moe-success));
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  vertical-align: middle;
+  font-family: var(--moe-font-display);
+  font-size: calc(var(--_size) * 0.38);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--moe-text);
+  background-color: var(--moe-primary-soft);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 0 var(--moe-outline);
+  object-fit: cover; /* when used directly on <img> */
+}
+.moe-avatar > img,
+.moe-avatar > svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.moe-avatar--sm { --_size: var(--moe-avatar-size, 2rem); border-width: 2px; box-shadow: 0 2px 0 0 var(--moe-outline); }
+.moe-avatar--lg { --_size: var(--moe-avatar-size, 4.5rem); box-shadow: 0 4px 0 0 var(--moe-outline); }
+
+/* cat ears: two triangles tucked behind the head. The slanted ink edges
+   are gradient bands; the mask removes whatever falls inside the head
+   circle, so the head outline stays intact (no extra markup needed). */
+.moe-avatar--ears {
+  --_ew: calc(var(--_size) * 0.52);
+  --_eh: calc(var(--_size) * 0.56);
+  --_ebw: var(--moe-border-w);
+  --_eink: var(--moe-outline);
+  margin-top: calc(var(--_size) * 0.28);
+}
+.moe-avatar--ears.moe-avatar--sm { --_ebw: 2px; }
+.moe-avatar--ears::before,
+.moe-avatar--ears::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--_size) * 0.4 - var(--_eh) / 2);
+  width: var(--_ew);
+  height: var(--_eh);
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 0.4px), var(--_eink) calc(50% + 0.2px), var(--_eink) calc(50% + var(--_ebw) - 0.2px), transparent calc(50% + var(--_ebw) + 0.4px)) left top / 50.5% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 0.4px), var(--_eink) calc(50% + 0.2px), var(--_eink) calc(50% + var(--_ebw) - 0.2px), transparent calc(50% + var(--_ebw) + 0.4px)) right top / 50.5% 100% no-repeat,
+    radial-gradient(ellipse 17% 24% at 50% 44%, var(--moe-primary) 85%, transparent 100%),
+    var(--moe-primary-soft);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.moe-avatar--ears::before {
+  left: calc(50% - var(--_size) * 0.27 - var(--_ew) / 2);
+  rotate: -15deg;
+  -webkit-mask: radial-gradient(circle at calc(50% + var(--_size) * 0.1573) calc(50% + var(--_size) * 0.4563), transparent calc(var(--_size) / 2 - 0.5px), #000 calc(var(--_size) / 2 + 0.5px));
+  mask: radial-gradient(circle at calc(50% + var(--_size) * 0.1573) calc(50% + var(--_size) * 0.4563), transparent calc(var(--_size) / 2 - 0.5px), #000 calc(var(--_size) / 2 + 0.5px));
+}
+.moe-avatar--ears::after {
+  left: calc(50% + var(--_size) * 0.27 - var(--_ew) / 2);
+  rotate: 15deg;
+  -webkit-mask: radial-gradient(circle at calc(50% - var(--_size) * 0.1573) calc(50% + var(--_size) * 0.4563), transparent calc(var(--_size) / 2 - 0.5px), #000 calc(var(--_size) / 2 + 0.5px));
+  mask: radial-gradient(circle at calc(50% - var(--_size) * 0.1573) calc(50% + var(--_size) * 0.4563), transparent calc(var(--_size) / 2 - 0.5px), #000 calc(var(--_size) / 2 + 0.5px));
+}
+
+.moe-avatar__status {
+  position: absolute;
+  right: calc(var(--_size) * -0.02);
+  bottom: calc(var(--_size) * -0.02);
+  z-index: 1;
+  box-sizing: border-box;
+  width: max(0.7rem, calc(var(--_size) * 0.3));
+  height: max(0.7rem, calc(var(--_size) * 0.3));
+  background-color: var(--_status);
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--moe-surface);
+}
+
+.moe-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  isolation: isolate;
+}
+.moe-avatar-group > .moe-avatar {
+  box-shadow: 0 0 0 2.5px var(--moe-surface), 0 3px 0 2px var(--moe-outline);
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+.moe-avatar-group > .moe-avatar + .moe-avatar {
+  margin-inline-start: calc(var(--_size) * -0.28);
+}
+@media (hover: hover) {
+  .moe-avatar-group > .moe-avatar:hover {
+    z-index: 1;
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+
+/* ── divider ── */
+.moe-divider {
+  --_line: color-mix(in srgb, var(--moe-primary) 60%, transparent);
+  --_dash: repeating-linear-gradient(90deg, var(--_line) 0 8px, transparent 8px 14px);
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: var(--moe-space-5) 0;
+  font-family: var(--moe-font-display);
+  font-size: var(--moe-text-sm);
+  line-height: 1.4;
+  color: var(--moe-primary);
+  text-align: center;
+}
+.moe-divider::before,
+.moe-divider::after {
+  content: '';
+  flex: 1 1 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--_dash);
+}
+.moe-divider::after {
+  background: repeating-linear-gradient(-90deg, var(--_line) 0 8px, transparent 8px 14px);
+}
+/* empty divider: centred sparkle with dashes either side */
+.moe-divider:empty {
+  justify-content: center;
+  gap: 0;
+  background:
+    var(--_dash) left center / calc(50% - 1.3em) 2.5px no-repeat,
+    repeating-linear-gradient(-90deg, var(--_line) 0 8px, transparent 8px 14px) right center / calc(50% - 1.3em) 2.5px no-repeat;
+}
+.moe-divider:empty::before {
+  content: '✦';
+  content: '✦' / '';
+  flex: none;
+  height: auto;
+  background: none;
+  font-size: 1.15em;
+}
+.moe-divider:empty::after {
+  display: none;
+}
+
+/* ── keyboard key, inline code, code block ── */
+.moe-kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 1.9em;
+  padding: 0.12em 0.5em 0.18em;
+  vertical-align: 0.1em;
+  font-family: var(--moe-font-body);
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--moe-text);
+  background-color: var(--moe-surface);
+  background-image: linear-gradient(to bottom, transparent 70%, color-mix(in srgb, var(--moe-primary-soft) 80%, transparent) 70%);
+  border: 2px solid var(--moe-outline);
+  border-radius: 0.5em;
+  box-shadow: 0 3px 0 0 var(--moe-outline);
+}
+
+.moe-code {
+  padding: 0.12em 0.45em;
+  font-family: var(--moe-font-mono);
+  font-size: 0.88em;
+  color: color-mix(in srgb, var(--moe-primary-strong) 55%, var(--moe-text));
+  background-color: var(--moe-primary-soft);
+  border: 1.5px solid color-mix(in srgb, var(--moe-primary) 40%, transparent);
+  border-radius: 0.45em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.moe-pre {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2.4em 1.3em 1.1em;
+  overflow: auto;
+  font-family: var(--moe-font-mono);
+  font-size: var(--moe-text-sm);
+  line-height: 1.65;
+  tab-size: 2;
+  color: var(--moe-text);
+  background-color: var(--moe-surface-2);
+  background-image:
+    radial-gradient(circle at 1.4em 1.15em, var(--moe-danger) 0 0.3em, transparent calc(0.3em + 1px)),
+    radial-gradient(circle at 2.35em 1.15em, var(--moe-warning) 0 0.3em, transparent calc(0.3em + 1px)),
+    radial-gradient(circle at 3.3em 1.15em, var(--moe-success) 0 0.3em, transparent calc(0.3em + 1px)),
+    linear-gradient(to bottom, transparent 2.15em, color-mix(in srgb, var(--moe-primary) 30%, transparent) 2.15em calc(2.15em + 2px), transparent calc(2.15em + 2px));
+  background-repeat: no-repeat;
+  background-attachment: local;
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius);
+  box-shadow: 0 var(--moe-pop-y) 0 0 var(--moe-outline);
+}
+.moe-pre > code {
+  font: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+/* ── table ── */
+.moe-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: var(--moe-text-sm);
+  line-height: 1.5;
+  color: var(--moe-text);
+  background-color: var(--moe-surface);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius);
+  box-shadow: 0 var(--moe-pop-y) 0 0 var(--moe-outline);
+}
+.moe-table caption {
+  padding: 0 0 0.6em;
+  font-family: var(--moe-font-display);
+  font-size: var(--moe-text-md);
+  text-align: start;
+  caption-side: top;
+}
+.moe-table :is(th, td) {
+  padding: 0.65em 1em;
+  text-align: start;
+  vertical-align: middle;
+}
+.moe-table thead th {
+  font-family: var(--moe-font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--moe-on-primary);
+  background-color: var(--moe-primary);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 28%, transparent), transparent 70%);
+  border-bottom: var(--moe-border-w) solid var(--moe-outline);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--moe-primary-strong) 70%, var(--moe-outline));
+  white-space: nowrap;
+}
+.moe-table tbody th {
+  font-weight: 800;
+}
+.moe-table tbody tr:nth-child(even) > * {
+  background-color: color-mix(in srgb, var(--moe-primary-soft) 80%, var(--moe-surface));
+}
+.moe-table tbody tr > * {
+  transition: background-color var(--moe-dur-fast) var(--moe-ease-soft);
+}
+.moe-table tbody tr:hover > * {
+  background-color: var(--moe-primary-soft);
+}
+.moe-table tbody tr + tr > * {
+  border-top: 1.5px dashed color-mix(in srgb, var(--moe-primary) 35%, transparent);
+}
+.moe-table tfoot > tr > * {
+  font-weight: 800;
+  border-top: 2px solid var(--moe-outline);
+  background-color: var(--moe-surface-2);
+}
+/* keep corner cells inside the rounded border */
+.moe-table > :is(thead, tbody:first-of-type:not(thead ~ tbody)) > tr:first-child > :first-child { border-start-start-radius: calc(var(--moe-radius) - var(--moe-border-w)); }
+.moe-table > :is(thead, tbody:first-of-type:not(thead ~ tbody)) > tr:first-child > :last-child { border-start-end-radius: calc(var(--moe-radius) - var(--moe-border-w)); }
+.moe-table > :is(tbody, tfoot):last-child > tr:last-child > :first-child { border-end-start-radius: calc(var(--moe-radius) - var(--moe-border-w)); }
+.moe-table > :is(tbody, tfoot):last-child > tr:last-child > :last-child { border-end-end-radius: calc(var(--moe-radius) - var(--moe-border-w)); }
+
+/* ── text effects ── */
+.moe-marker {
+  padding: 0 0.15em;
+  margin: 0 -0.05em;
+  background-image: linear-gradient(100deg,
+    transparent 0.1em,
+    color-mix(in srgb, var(--moe-primary) 50%, transparent) 0.25em,
+    color-mix(in srgb, var(--moe-primary) 42%, transparent) calc(100% - 0.3em),
+    transparent calc(100% - 0.05em));
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  border-radius: 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.moe-gradient-text {
+  color: var(--moe-primary-strong);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .moe-gradient-text {
+    color: transparent;
+    background-image: linear-gradient(100deg,
+      var(--moe-primary-strong) 0%,
+      var(--moe-primary) 45%,
+      color-mix(in oklab, var(--moe-primary) 45%, var(--moe-lavender-deep)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+/* ── animation utilities ── */
+.moe-anim-float { animation: moe-anim-float 3.2s ease-in-out infinite; }
+.moe-anim-bounce { animation: moe-anim-bounce 1.1s var(--moe-ease-soft) infinite; transform-origin: 50% 100%; }
+.moe-anim-wiggle { animation: moe-anim-wiggle 2.6s ease-in-out infinite; }
+.moe-anim-pop { animation: moe-anim-pop var(--moe-dur-slow) var(--moe-ease-bounce) both; }
+.moe-anim-twinkle { animation: moe-anim-twinkle 1.8s ease-in-out infinite; }
+.moe-anim-jelly:hover { animation: moe-anim-jelly 0.7s ease both; }
+:is(.moe-anim-float, .moe-anim-bounce, .moe-anim-wiggle, .moe-anim-twinkle) {
+  display: inline-block;
+}
+:where(span, i, b, em, strong, a).moe-anim-pop,
+:where(span, i, b, em, strong, a).moe-anim-jelly {
+  display: inline-block;
+}
+
+@keyframes moe-anim-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes moe-anim-bounce {
+  0%, 100% { translate: 0 0; scale: 1.06 0.94; }
+  15% { scale: 1 1; }
+  40% { translate: 0 -12px; scale: 0.96 1.05; }
+  60% { translate: 0 -12px; scale: 1 1; }
+  85% { translate: 0 0; scale: 1.05 0.95; }
+}
+@keyframes moe-anim-wiggle {
+  0%, 40%, 100% { rotate: 0deg; }
+  8% { rotate: -7deg; }
+  16% { rotate: 6deg; }
+  24% { rotate: -4deg; }
+  32% { rotate: 2deg; }
+}
+@keyframes moe-anim-pop {
+  0% { opacity: 0; scale: 0.4; }
+  60% { opacity: 1; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes moe-anim-twinkle {
+  0%, 100% { opacity: 1; scale: 1; rotate: 0deg; }
+  50% { opacity: 0.35; scale: 0.7; rotate: 18deg; }
+}
+@keyframes moe-anim-jelly {
+  0% { scale: 1 1; }
+  30% { scale: 1.18 0.84; }
+  45% { scale: 0.88 1.12; }
+  60% { scale: 1.06 0.95; }
+  75% { scale: 0.98 1.03; }
+  100% { scale: 1 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-anim-float,
+  .moe-anim-bounce,
+  .moe-anim-wiggle,
+  .moe-anim-pop,
+  .moe-anim-twinkle,
+  .moe-anim-jelly:hover {
+    animation: none;
+  }
+  .moe-avatar-group > .moe-avatar,
+  .moe-table tbody tr > * { transition: none; }
+}

@@ -1,0 +1,238 @@
+/* ──────────────────────────────────────────────────────────────
+   button — candy-pill sticker buttons  ٩(◕‿◕)۶
+   .moe-btn  [--soft | --outline | --ghost] [--sm | --lg] [--icon] [--block]
+   .moe-btn-group
+   Recolour with a tone class: <button class="moe-btn moe-tone-mint">
+   ────────────────────────────────────────────────────────────── */
+
+.moe-btn {
+  /* private knobs (modifiers only swap these) */
+  --_bg: var(--moe-primary);
+  --_fg: var(--moe-on-primary);
+  --_bd: var(--moe-outline);
+  --_pop: var(--moe-pop-y);
+  --_lift: var(--_pop);
+  --_shade: color-mix(in srgb, var(--moe-primary-strong) 60%, transparent);
+  --_gloss: var(--moe-highlight);
+  --_tshadow: 0 1.5px 0 color-mix(in srgb, var(--moe-primary-strong) 75%, var(--moe-outline));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0.5em 1.35em;
+  vertical-align: middle;
+
+  font-family: var(--moe-btn-font, var(--moe-font-display));
+  font-size: var(--moe-text-md);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: var(--_tshadow);
+  white-space: nowrap;
+  color: var(--_fg);
+
+  background-color: var(--_bg);
+  background-image:
+    radial-gradient(0.38em 0.17em at 0.92em 0.5em, var(--_gloss) 85%, transparent 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--_gloss) 30%, transparent), transparent 55%);
+  border: var(--moe-border-w) solid var(--_bd);
+  border-radius: var(--moe-radius-pill);
+  box-shadow:
+    0 var(--_lift) 0 0 var(--_bd),
+    inset 0 calc(-1 * var(--moe-border-w)) 0 0 var(--_shade);
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    transform var(--moe-dur-fast) var(--moe-ease-bounce),
+    box-shadow var(--moe-dur-fast) var(--moe-ease-soft),
+    background-color var(--moe-dur) var(--moe-ease-soft),
+    color var(--moe-dur) var(--moe-ease-soft);
+}
+
+/* optional leading / trailing glyph: <span aria-hidden="true">♡</span> */
+.moe-btn > [aria-hidden='true'] {
+  display: inline-block;
+  font-size: 1.05em;
+  line-height: 1;
+  transition: transform var(--moe-dur) var(--moe-ease-bounce);
+}
+
+@media (hover: hover) {
+  .moe-btn:hover {
+    --_lift: calc(var(--_pop) + 2px);
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  .moe-btn:hover > [aria-hidden='true'] {
+    transform: scale(1.2) rotate(-10deg);
+  }
+}
+
+.moe-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 var(--_lift) 0 0 var(--_bd),
+    inset 0 calc(-1 * var(--moe-border-w)) 0 0 var(--_shade),
+    var(--moe-ring);
+}
+
+/* press: sink into the shadow */
+.moe-btn:active,
+.moe-btn[aria-pressed='true'] {
+  --_lift: 0px;
+  transform: translateY(var(--_pop));
+  transition-duration: 60ms;
+}
+.moe-btn[aria-pressed='true'] {
+  --_bg: color-mix(in srgb, var(--moe-primary) 70%, var(--moe-primary-strong));
+}
+
+/* ── variants ── */
+.moe-btn--soft {
+  --_bg: var(--moe-primary-soft);
+  --_fg: var(--moe-text);
+  --_shade: color-mix(in srgb, var(--moe-primary) 40%, transparent);
+  --_tshadow: none;
+}
+.moe-btn--soft[aria-pressed='true'] {
+  --_bg: color-mix(in srgb, var(--moe-primary-soft) 55%, var(--moe-primary));
+}
+
+.moe-btn--outline {
+  --_bg: var(--moe-surface);
+  --_fg: var(--moe-text);
+  --_shade: color-mix(in srgb, var(--moe-primary) 25%, transparent);
+  --_tshadow: none;
+}
+.moe-btn--outline[aria-pressed='true'] {
+  --_bg: var(--moe-primary-soft);
+}
+
+.moe-btn--ghost {
+  --_bg: transparent;
+  --_bd: transparent;
+  --_fg: color-mix(in srgb, var(--moe-primary-strong) 72%, var(--moe-text));
+  --_shade: transparent;
+  --_tshadow: none;
+  background-image: none;
+}
+@media (hover: hover) {
+  .moe-btn--ghost:hover {
+    --_bg: var(--moe-primary-soft);
+    transform: rotate(-1deg);
+  }
+}
+.moe-btn--ghost:active,
+.moe-btn--ghost[aria-pressed='true'] {
+  --_bg: var(--moe-primary-soft);
+  transform: scale(0.96);
+}
+
+/* ── sizes ── */
+.moe-btn--sm {
+  --_pop: 3px;
+  min-height: 2.3em;
+  padding: 0.35em 1.05em;
+  font-size: var(--moe-text-sm);
+}
+.moe-btn--lg {
+  --_pop: 5px;
+  min-height: 2.8em;
+  padding: 0.55em 1.6em;
+  font-size: var(--moe-text-lg);
+}
+
+.moe-btn--icon {
+  width: 2.75em;
+  height: 2.75em;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  flex: none;
+  background-image:
+    radial-gradient(0.36em 0.17em at 0.85em 0.6em, var(--_gloss) 85%, transparent 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--_gloss) 30%, transparent), transparent 55%);
+}
+.moe-btn--icon.moe-btn--sm { width: 2.3em; height: 2.3em; }
+.moe-btn--icon.moe-btn--lg { width: 2.8em; height: 2.8em; }
+.moe-btn--icon.moe-btn--ghost { background-image: none; }
+
+.moe-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ── disabled ── */
+.moe-btn:disabled,
+.moe-btn[aria-disabled='true'] {
+  --_lift: var(--_pop);
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: saturate(0.55);
+  transform: none;
+}
+.moe-btn[aria-disabled='true'] {
+  pointer-events: none;
+}
+.moe-btn:disabled > [aria-hidden='true'] {
+  transform: none;
+}
+
+/* ── group: buttons joined into one candy bar ── */
+.moe-btn-group {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  isolation: isolate;
+}
+.moe-btn-group > .moe-btn {
+  border-radius: 0.35em;
+}
+.moe-btn-group > .moe-btn:first-child {
+  border-start-start-radius: var(--moe-radius-pill);
+  border-end-start-radius: var(--moe-radius-pill);
+  padding-inline-start: 1.5em;
+}
+.moe-btn-group > .moe-btn:last-child {
+  border-start-end-radius: var(--moe-radius-pill);
+  border-end-end-radius: var(--moe-radius-pill);
+  padding-inline-end: 1.5em;
+}
+.moe-btn-group > .moe-btn + .moe-btn {
+  margin-inline-start: calc(-1 * var(--moe-border-w));
+}
+.moe-btn-group > .moe-btn:hover,
+.moe-btn-group > .moe-btn:focus-visible {
+  z-index: 1;
+}
+@media (hover: hover) {
+  .moe-btn-group > .moe-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+.moe-btn-group > .moe-btn:active,
+.moe-btn-group > .moe-btn[aria-pressed='true'] {
+  transform: translateY(var(--_pop));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-btn,
+  .moe-btn > [aria-hidden='true'] {
+    transition: none;
+  }
+  .moe-btn:hover > [aria-hidden='true'] {
+    transform: none;
+  }
+}

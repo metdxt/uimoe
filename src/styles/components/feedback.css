@@ -1,0 +1,307 @@
+/* ──────────────────────────────────────────────────────────────
+   feedback — alerts, speech bubbles, progress, spinner, skeleton
+   .moe-alert (> __icon __title __body)       tone with .moe-tone-*
+   .moe-bubble [--left | --right | --top | --think]
+   <progress class="moe-progress [--striped]">
+   .moe-spinner > i*3   .moe-skeleton
+   ────────────────────────────────────────────────────────────── */
+
+/* ── alert ── */
+.moe-alert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.8em;
+  row-gap: 0.15em;
+  box-sizing: border-box;
+  padding: 0.85em 1.15em;
+  color: var(--moe-text);
+  background-color: var(--moe-primary-soft);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius);
+  box-shadow: 0 3px 0 0 var(--moe-outline);
+  line-height: 1.5;
+}
+.moe-alert:has(> .moe-alert__icon) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.moe-alert:has(> .moe-alert__icon) > :not(.moe-alert__icon) {
+  grid-column: 2;
+}
+.moe-alert__icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.1em;
+  height: 2.1em;
+  font-family: var(--moe-font-display);
+  font-size: 1em;
+  line-height: 1;
+  color: var(--moe-on-primary);
+  background-color: var(--moe-primary);
+  background-image: radial-gradient(0.2em 0.09em at 28% 21%, var(--moe-highlight) 80%, transparent 100%);
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+}
+.moe-alert__title {
+  margin: 0;
+  font-family: var(--moe-font-display);
+  font-size: var(--moe-text-md);
+  font-weight: 400;
+  line-height: 1.35;
+  align-self: center;
+}
+.moe-alert__body {
+  margin: 0;
+  font-size: var(--moe-text-sm);
+  color: color-mix(in srgb, var(--moe-text) 88%, var(--moe-primary-soft));
+}
+.moe-alert__body > :first-child { margin-top: 0; }
+.moe-alert__body > :last-child { margin-bottom: 0; }
+/* a lone title next to an icon sits centred against it */
+.moe-alert:has(> .moe-alert__icon):not(:has(> .moe-alert__body)) > .moe-alert__icon {
+  grid-row: 1;
+}
+
+/* ── speech bubble ── */
+.moe-bubble {
+  --_bg: var(--moe-bubble-bg, var(--moe-surface));
+  --_tail: 0.95em;
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.85em;
+  padding: 0.7em 1.15em;
+  line-height: 1.5;
+  color: var(--moe-text);
+  background-color: var(--_bg);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-lg);
+  box-shadow: 0 var(--moe-pop-y) 0 0 var(--moe-outline);
+}
+.moe-bubble > :first-child { margin-top: 0; }
+.moe-bubble > :last-child { margin-bottom: 0; }
+
+/* tail: a rotated square showing its two ink sides, centred on the border */
+.moe-bubble::after {
+  content: '';
+  position: absolute;
+  left: 1.5em;
+  bottom: calc(var(--_tail) / -2 - var(--moe-border-w) / 2);
+  box-sizing: border-box;
+  width: var(--_tail);
+  height: var(--_tail);
+  background-color: var(--_bg);
+  border-right: var(--moe-border-w) solid var(--moe-outline);
+  border-bottom: var(--moe-border-w) solid var(--moe-outline);
+  border-bottom-right-radius: 0.22em;
+  rotate: 45deg;
+  /* (x, y) rotated by 45° → straight down, matching the bubble's pop shadow */
+  box-shadow: calc(var(--moe-pop-y) * 0.7071) calc(var(--moe-pop-y) * 0.7071) 0 0 var(--moe-outline);
+}
+.moe-bubble--right {
+  margin-inline-start: auto;
+}
+.moe-bubble--right::after {
+  left: auto;
+  right: 1.5em;
+}
+.moe-bubble--top {
+  margin-top: 0.85em;
+  margin-bottom: 0;
+}
+.moe-bubble--top::after {
+  top: calc(var(--_tail) / -2 - var(--moe-border-w) / 2);
+  bottom: auto;
+  border: 0;
+  border-top: var(--moe-border-w) solid var(--moe-outline);
+  border-left: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 0.22em 0 0 0;
+  box-shadow: none;
+}
+
+/* thought bubble: puffy outline + two little thought dots */
+.moe-bubble--think {
+  margin-bottom: 1.6em;
+  border-radius: 2em;
+}
+.moe-bubble--think::before,
+.moe-bubble--think::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  top: auto;
+  background-color: var(--_bg);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: 50%;
+  rotate: none;
+  box-shadow: 0 2px 0 0 var(--moe-outline);
+}
+.moe-bubble--think::after {
+  left: 1.6em;
+  right: auto;
+  bottom: -1.05em;
+  width: 0.85em;
+  height: 0.85em;
+}
+.moe-bubble--think::before {
+  left: 1.05em;
+  bottom: -1.65em;
+  width: 0.5em;
+  height: 0.5em;
+}
+.moe-bubble--think.moe-bubble--right::after { left: auto; right: 1.6em; }
+.moe-bubble--think.moe-bubble--right::before { left: auto; right: 1.05em; }
+.moe-bubble--think.moe-bubble--top { margin-top: 1.6em; margin-bottom: 0; }
+.moe-bubble--think.moe-bubble--top::after { top: -1.05em; bottom: auto; }
+.moe-bubble--think.moe-bubble--top::before { top: -1.65em; bottom: auto; }
+
+/* ── progress (native <progress>) ── */
+.moe-progress {
+  --_h: 1.15em;
+  --_fill: var(--moe-primary);
+  --_stripes: linear-gradient(45deg,
+    color-mix(in srgb, #fff 38%, transparent) 25%, transparent 25% 50%,
+    color-mix(in srgb, #fff 38%, transparent) 50% 75%, transparent 75%);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--_h);
+  margin: 0;
+  overflow: hidden;
+  color: var(--moe-primary);
+  background-color: var(--moe-surface-2);
+  border: var(--moe-border-w) solid var(--moe-outline);
+  border-radius: var(--moe-radius-pill);
+  box-shadow:
+    inset 0 3px 0 0 color-mix(in srgb, var(--moe-outline) 12%, transparent),
+    0 3px 0 0 var(--moe-outline);
+  appearance: none;
+  -webkit-appearance: none;
+  vertical-align: middle;
+}
+.moe-progress::-webkit-progress-bar {
+  background: transparent;
+  border-radius: var(--moe-radius-pill);
+}
+.moe-progress::-webkit-progress-value {
+  background-color: var(--_fill);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 45%, transparent) 0 30%, transparent 30%);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: var(--moe-border-w) 0 0 0 var(--moe-outline);
+  transition: inline-size var(--moe-dur-slow) var(--moe-ease-bounce);
+}
+.moe-progress::-moz-progress-bar {
+  background-color: var(--_fill);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 45%, transparent) 0 30%, transparent 30%);
+  border-radius: var(--moe-radius-pill);
+  box-shadow: var(--moe-border-w) 0 0 0 var(--moe-outline);
+}
+
+.moe-progress--striped::-webkit-progress-value {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 35%, transparent) 0 30%, transparent 30%),
+    var(--_stripes);
+  background-size: auto, 1.1em 1.1em;
+  animation: moe-progress-stripes 0.8s linear infinite;
+}
+.moe-progress--striped::-moz-progress-bar {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--moe-highlight) 35%, transparent) 0 30%, transparent 30%),
+    var(--_stripes);
+  background-size: auto, 1.1em 1.1em;
+  animation: moe-progress-stripes 0.8s linear infinite;
+}
+
+/* indeterminate: the whole bar becomes a rolling candy cane */
+.moe-progress:indeterminate {
+  background-color: var(--moe-primary-soft);
+  background-image:
+    linear-gradient(45deg,
+      var(--moe-primary) 25%, transparent 25% 50%,
+      var(--moe-primary) 50% 75%, transparent 75%);
+  background-size: 1.4em 1.4em;
+  animation: moe-progress-candy 0.9s linear infinite;
+}
+.moe-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.moe-progress:indeterminate::-moz-progress-bar { background: transparent; box-shadow: none; }
+
+@keyframes moe-progress-stripes {
+  from { background-position: 0 0, 1.1em 0; }
+  to { background-position: 0 0, 0 0; }
+}
+@keyframes moe-progress-candy {
+  from { background-position: 0 0; }
+  to { background-position: 1.4em 0; }
+}
+
+/* ── spinner: three hopping gumdrops ── */
+.moe-spinner {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.3em;
+  height: 1.5em;
+  padding-bottom: 0.1em;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.moe-spinner > i {
+  display: block;
+  box-sizing: border-box;
+  width: 0.7em;
+  height: 0.7em;
+  background-color: var(--moe-primary);
+  background-image: radial-gradient(0.12em 0.07em at 35% 30%, var(--moe-highlight) 80%, transparent 100%);
+  border: 2px solid var(--moe-outline);
+  border-radius: 50%;
+  transform-origin: 50% 100%;
+  animation: moe-spinner-hop 0.9s var(--moe-ease-soft) infinite;
+}
+.moe-spinner > i:nth-child(2) {
+  background-color: color-mix(in srgb, var(--moe-primary) 60%, var(--moe-primary-soft));
+  animation-delay: 0.15s;
+}
+.moe-spinner > i:nth-child(3) {
+  background-color: var(--moe-primary-strong);
+  animation-delay: 0.3s;
+}
+@keyframes moe-spinner-hop {
+  0%, 70%, 100% { transform: translateY(0) scale(1.12, 0.88); }
+  35% { transform: translateY(-0.75em) scale(0.92, 1.08); }
+}
+
+/* ── skeleton shimmer ── */
+.moe-skeleton {
+  display: block;
+  box-sizing: border-box;
+  min-height: 1em;
+  color: transparent;
+  background-color: color-mix(in srgb, var(--moe-primary) 20%, var(--moe-surface));
+  background-image: linear-gradient(100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--moe-highlight) 70%, transparent) 50%,
+    transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  border-radius: var(--moe-radius-sm);
+  user-select: none;
+  pointer-events: none;
+  animation: moe-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes moe-skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-spinner > i,
+  .moe-skeleton,
+  .moe-progress:indeterminate { animation: none; }
+  .moe-progress--striped::-webkit-progress-value { animation: none; }
+  .moe-progress--striped::-moz-progress-bar { animation: none; }
+  .moe-progress::-webkit-progress-value { transition: none; }
+}

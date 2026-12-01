@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-moe-theme="sakura">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>uimoe — a moe web UI library ♡</title>
+  <meta name="description" content="Pastel sticker-style CSS components, Moe-Counter style hit counters and kawaii logo lettering. Framework-agnostic, zero dependencies." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <script type="module" src="./main.ts"></script>
+</head>
+<body class="moe">
+  <header class="moe-navbar docs-nav">
+    <a class="moe-navbar__brand docs-brand" href="#top">
+      <moe-neko mood="happy" size="34"></moe-neko>
+      <span class="moe-display">uimoe</span>
+      <span class="moe-badge moe-badge--soft">v0.1</span>
+    </a>
+    <nav class="moe-navbar__links">
+      <a href="#start">Start</a>
+      <a href="#components">Components</a>
+      <a href="#counter">Counter</a>
+      <a href="#logo">Logo</a>
+    </nav>
+    <div class="docs-themes" role="group" aria-label="Theme">
+      <button class="docs-swatch" data-theme="sakura" title="sakura" aria-pressed="true"></button>
+      <button class="docs-swatch" data-theme="mint" title="mint"></button>
+      <button class="docs-swatch" data-theme="sora" title="sora"></button>
+      <button class="docs-swatch" data-theme="lemon" title="lemon"></button>
+      <button class="docs-swatch" data-theme="lavender" title="lavender"></button>
+      <button class="docs-swatch" data-theme="peach" title="peach"></button>
+      <button class="docs-swatch" data-theme="yoru" title="yoru (dark)"></button>
+    </div>
+  </header>
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <section class="docs-hero" id="top">
+    <moe-sparkles class="docs-hero__logo">
+      <moe-logo text="uimoe" sub="ゆい・もえ" deco="sparkle" bounce size="132"></moe-logo>
+    </moe-sparkles>
+    <p class="docs-hero__tag">A <span class="moe-marker">moe</span> web UI library — pastel sticker components,
+      Moe-Counter style hit counters and kawaii logo lettering. No framework, no dependencies. <moe-kaomoji mood="happy"></moe-kaomoji></p>
+    <div class="moe-row docs-hero__cta">
+      <a class="moe-btn moe-btn--lg" href="#start" data-burst>Get started ♡</a>
+      <a class="moe-btn moe-btn--lg moe-btn--outline" href="#components">Browse components</a>
+    </div>
+    <div class="docs-hero__visits">
+      <span class="moe-text-soft">you've visited this page</span>
+      <moe-counter storage-key="uimoe-docs-visits" theme="mochi" pad="5" size="40" animate></moe-counter>
+      <span class="moe-text-soft">times</span>
+    </div>
+  </section>
+
+  <div class="docs-layout">
+    <aside class="docs-toc">
+      <nav aria-label="Contents">
+        <p class="docs-toc__h">Basics</p>
+        <a href="#start">Getting started</a>
+        <a href="#themes">Themes &amp; tones</a>
+        <p class="docs-toc__h">Components</p>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards</a>
+        <a href="#badges">Badges &amp; stickers</a>
+        <a href="#forms">Forms</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#overlays">Overlays</a>
+        <a href="#misc">Bits &amp; bobs</a>
+        <p class="docs-toc__h">Elements</p>
+        <a href="#counter">&lt;moe-counter&gt;</a>
+        <a href="#logo">&lt;moe-logo&gt;</a>
+        <a href="#neko">&lt;moe-neko&gt;</a>
+        <a href="#status">&lt;moe-status&gt;</a>
+        <a href="#fx">Sparkles &amp; fx</a>
+        <a href="#svg">SVG in Node</a>
+      </nav>
+    </aside>
+
+    <main class="docs-main">
+
+      <!-- ─────────────── START ─────────────── -->
+      <section id="start" class="docs-section">
+        <h2>Getting started <small>はじめよう</small></h2>
+        <p>Install from npm, import the stylesheet once, and import the module to register the
+          <code class="moe-code">&lt;moe-*&gt;</code> elements. Everything else is plain HTML classes.</p>
+        <pre class="moe-pre" data-lang="sh"><code>npm i uimoe</code></pre>
+        <pre class="moe-pre" data-lang="js"><code>import 'uimoe/css';                 // all styles (≈ one file)
+import { toast, burst } from 'uimoe'; // registers &lt;moe-counter&gt;, &lt;moe-logo&gt;, …
+
+toast('Saved! ♡', { tone: 'mint' });</code></pre>
+        <p>Add <code class="moe-code">class="moe"</code> to <code class="moe-code">&lt;body&gt;</code> for the dotted
+          background and fonts, and pick a theme with <code class="moe-code">data-moe-theme</code>.
+          uimoe looks best with <em>Mochiy Pop One</em> and <em>M PLUS Rounded 1c</em>:</p>
+        <pre class="moe-pre" data-lang="html"><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Mochiy+Pop+One&amp;display=swap"&gt;
+&lt;body class="moe" data-moe-theme="sakura"&gt; … &lt;/body&gt;</code></pre>
+      </section>
+
+      <!-- ─────────────── THEMES ─────────────── -->
+      <section id="themes" class="docs-section">
+        <h2>Themes &amp; tones <small>いろいろ</small></h2>
+        <p>Every colour is a <code class="moe-code">--moe-*</code> custom property. A <b>theme</b>
+          (<code class="moe-code">data-moe-theme</code> on any element) re-skins a whole subtree; a <b>tone</b>
+          class recolours a single component.</p>
+        <div class="demo docs-theme-grid" data-nocode>
+          <div class="docs-theme-card" data-moe-theme="sakura"><b>sakura</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="mint"><b>mint</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="sora"><b>sora</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="lemon"><b>lemon</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="lavender"><b>lavender</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="peach"><b>peach</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+          <div class="docs-theme-card" data-moe-theme="yoru"><b>yoru 夜</b><button class="moe-btn moe-btn--sm">Button</button><input class="moe-switch" type="checkbox" role="switch" checked aria-label="demo"></div>
+        </div>
+        <div class="demo">
+          <button class="moe-btn">sakura</button>
+          <button class="moe-btn moe-tone-mint">mint</button>
+          <button class="moe-btn moe-tone-sora">sora</button>
+          <button class="moe-btn moe-tone-lemon">lemon</button>
+          <button class="moe-btn moe-tone-lavender">lavender</button>
+          <button class="moe-btn moe-tone-peach">peach</button>
+          <button class="moe-btn moe-tone-danger">danger</button>
+        </div>
+      </section>
+
+      <div id="components"></div>
+
+      <!-- ─────────────── BUTTONS ─────────────── -->
+      <section id="buttons" class="docs-section">
+        <h2>Buttons <small>ボタン</small></h2>
+        <p>Sticker buttons with an ink outline and a hard shadow that squishes when pressed.</p>
+        <div class="demo">
+          <button class="moe-btn">Primary</button>
+          <button class="moe-btn moe-btn--soft">Soft</button>
+          <button class="moe-btn moe-btn--outline">Outline</button>
+          <button class="moe-btn moe-btn--ghost">Ghost</button>
+          <button class="moe-btn" disabled>Disabled</button>
+        </div>
+        <div class="demo">
+          <button class="moe-btn moe-btn--sm">Small</button>
+          <button class="moe-btn">Medium</button>
+          <button class="moe-btn moe-btn--lg"><span aria-hidden="true">✦</span> Large <span aria-hidden="true">✦</span></button>
+          <button class="moe-btn moe-btn--icon" aria-label="Like">♥</button>
+          <button class="moe-btn moe-btn--icon moe-btn--soft moe-tone-lemon" aria-label="Star">★</button>
+        </div>
+        <div class="demo">
+          <div class="moe-btn-group">
+            <button class="moe-btn moe-btn--outline">Day</button>
+            <button class="moe-btn">Week</button>
+            <button class="moe-btn moe-btn--outline">Month</button>
+          </div>
+          <button class="moe-btn moe-tone-mint" data-burst>Click for hearts ♡</button>
+        </div>
+      </section>
+
+      <!-- ─────────────── CARDS ─────────────── -->
+      <section id="cards" class="docs-section">
+        <h2>Cards <small>カード</small></h2>
+        <div class="demo docs-grid-3">
+          <article class="moe-card">
+            <header class="moe-card__header"><h3 class="moe-card__title">Classic card</h3></header>
+            <div class="moe-card__body">An ink-outlined surface with a sticker shadow. Perfect for anything.</div>
+            <footer class="moe-card__footer"><button class="moe-btn moe-btn--sm">Okay!</button></footer>
+          </article>
+          <article class="moe-card moe-card--tape moe-card--hover">
+            <header class="moe-card__header"><h3 class="moe-card__title">Washi tape</h3></header>
+            <div class="moe-card__body">Taped to the page like a polaroid. Hover me~</div>
+          </article>
+          <article class="moe-card moe-card--soft moe-tone-lavender">
+            <header class="moe-card__header"><h3 class="moe-card__title">Soft &amp; toned</h3></header>
+            <div class="moe-card__body">No hard shadow, primary-soft fill, recoloured by a tone class.</div>
+          </article>
+          <article class="moe-card moe-card--dotted">
+            <header class="moe-card__header"><h3 class="moe-card__title">Dotted</h3></header>
+            <div class="moe-card__body">With a polka-dot background.</div>
+          </article>
+          <article class="moe-card moe-card--flat moe-tone-mint">
+            <div class="moe-card__media docs-media"><moe-neko mood="love" size="88"></moe-neko></div>
+            <div class="moe-card__body"><b>Flat with media.</b> Meet Mochi, the mascot.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ─────────────── BADGES ─────────────── -->
+      <section id="badges" class="docs-section">
+        <h2>Badges, chips &amp; stickers <small>シール</small></h2>
+        <div class="demo">
+          <span class="moe-badge">new</span>
+          <span class="moe-badge moe-badge--soft">soft</span>
+          <span class="moe-badge moe-badge--outline">outline</span>
+          <span class="moe-badge moe-tone-mint">mint</span>
+          <span class="moe-badge moe-tone-lemon">lemon</span>
+          <span class="moe-badge moe-tone-sora">sora</span>
+        </div>
+        <div class="demo">
+          <span class="moe-chip">🍓 strawberry <button class="moe-chip__remove" aria-label="Remove">×</button></span>
+          <span class="moe-chip moe-tone-mint">🍵 matcha <button class="moe-chip__remove" aria-label="Remove">×</button></span>
+          <span class="moe-chip moe-tone-sora">☁️ sora</span>
+          <span class="moe-row" style="--moe-gap:6px"><span class="moe-dot moe-tone-success moe-dot--pulse"></span> online</span>
+        </div>
+        <div class="demo">
+          <span class="moe-sticker">NEW!</span>
+          <span class="moe-sticker moe-tone-lemon" style="--tilt:6deg">50% OFF</span>
+          <span class="moe-sticker moe-tone-sora" style="--tilt:-3deg">kawaii ♡</span>
+        </div>
+      </section>
+
+      <!-- ─────────────── FORMS ─────────────── -->
+      <section id="forms" class="docs-section">
+        <h2>Forms <small>フォーム</small></h2>
+        <div class="demo docs-grid-2">
+          <label class="moe-field">
+            <span class="moe-label">Nickname</span>
+            <input class="moe-input" placeholder="e.g. Mochi-chan" />
+            <span class="moe-hint">What should we call you?</span>
+          </label>
+          <label class="moe-field moe-field--error">
+            <span class="moe-label">Email</span>
+            <input class="moe-input" value="not-an-email" aria-invalid="true" />
+            <span class="moe-hint">Hmm, that doesn't look right (・_・;)</span>
+          </label>
+          <label class="moe-field">
+            <span class="moe-label">Favourite flavour</span>
+            <select class="moe-input"><option>Strawberry</option><option>Matcha</option><option>Melon soda</option></select>
+          </label>
+          <label class="moe-field">
+            <span class="moe-label">Cuteness level</span>
+            <input class="moe-range" type="range" min="0" max="100" value="80" />
+          </label>
+          <label class="moe-field" style="grid-column: 1 / -1">
+            <span class="moe-label">Message</span>
+            <textarea class="moe-input" rows="3" placeholder="Say something nice~"></textarea>
+          </label>
+        </div>
+        <div class="demo">
+          <label class="moe-choice"><input class="moe-check" type="checkbox" checked /> Cats</label>
+          <label class="moe-choice"><input class="moe-check" type="checkbox" /> Dogs</label>
+          <label class="moe-choice"><input class="moe-radio" type="radio" name="r" checked /> Tea</label>
+          <label class="moe-choice"><input class="moe-radio" type="radio" name="r" /> Coffee</label>
+          <label class="moe-choice"><input class="moe-switch" type="checkbox" role="switch" checked /> Notifications</label>
+          <label class="moe-choice"><input class="moe-switch moe-tone-mint" type="checkbox" role="switch" /> Night mode</label>
+        </div>
+      </section>
+
+      <!-- ─────────────── FEEDBACK ─────────────── -->
+      <section id="feedback" class="docs-section">
+        <h2>Feedback <small>おしらせ</small></h2>
+        <div class="demo moe-stack">
+          <div class="moe-alert moe-tone-info" role="status"><span class="moe-alert__icon" aria-hidden="true">💡</span><div><p class="moe-alert__title">Did you know?</p><p class="moe-alert__body">Every component is recoloured by a tone class.</p></div></div>
+          <div class="moe-alert moe-tone-success" role="status"><span class="moe-alert__icon" aria-hidden="true">🌱</span><div><p class="moe-alert__title">Saved!</p><p class="moe-alert__body">Your changes are safe and sound ♡</p></div></div>
+          <div class="moe-alert moe-tone-danger" role="alert"><span class="moe-alert__icon" aria-hidden="true">💥</span><div><p class="moe-alert__title">Oh no…</p><p class="moe-alert__body">Something went wrong (╥﹏╥)</p></div></div>
+        </div>
+        <div class="demo docs-bubbles">
+          <moe-neko mood="happy" size="72"></moe-neko>
+          <div class="moe-bubble">Ohayou~! Welcome to uimoe ✦</div>
+          <div class="moe-bubble moe-bubble--think moe-tone-lavender">…what's for dinner?</div>
+        </div>
+        <div class="demo moe-stack">
+          <progress class="moe-progress" value="40" max="100">40%</progress>
+          <progress class="moe-progress moe-progress--striped moe-tone-mint" value="72" max="100">72%</progress>
+          <progress class="moe-progress moe-tone-lemon">loading</progress>
+        </div>
+        <div class="demo">
+          <span class="moe-spinner" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+          <span class="moe-spinner moe-tone-mint" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+          <div class="moe-stack" style="flex:1; min-width: 220px">
+            <div class="moe-skeleton" style="height:16px; width:70%"></div>
+            <div class="moe-skeleton" style="height:16px"></div>
+            <div class="moe-skeleton" style="height:16px; width:40%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────── NAVIGATION ─────────────── -->
+      <section id="navigation" class="docs-section">
+        <h2>Navigation <small>ナビ</small></h2>
+        <div class="demo moe-stack">
+          <div class="moe-tabs" role="tablist" data-tabs>
+            <button class="moe-tab" role="tab" aria-selected="true">Profile</button>
+            <button class="moe-tab" role="tab" aria-selected="false">Friends</button>
+            <button class="moe-tab" role="tab" aria-selected="false">Settings</button>
+          </div>
+          <div class="moe-tabs moe-tabs--underline" role="tablist" data-tabs>
+            <button class="moe-tab" role="tab" aria-selected="false">Overview</button>
+            <button class="moe-tab" role="tab" aria-selected="true">Gallery</button>
+            <button class="moe-tab" role="tab" aria-selected="false">About</button>
+          </div>
+        </div>
+        <div class="demo moe-stack">
+          <nav class="moe-breadcrumb" aria-label="Breadcrumb"><a href="#">Home</a><a href="#">Sweets</a><span aria-current="page">Mochi</span></nav>
+          <nav class="moe-pagination" aria-label="Pages">
+            <a class="moe-page" href="#">‹</a><a class="moe-page" href="#">1</a><a class="moe-page" href="#" aria-current="page">2</a><a class="moe-page" href="#">3</a><a class="moe-page" href="#">›</a>
+          </nav>
+        </div>
+        <div class="demo moe-stack">
+          <details class="moe-accordion" open><summary>What is uimoe?</summary><p>A tiny, framework-free kit that makes your site 200% cuter.</p></details>
+          <details class="moe-accordion"><summary>Does it need React?</summary><p>Nope! It's just CSS classes and standard custom elements.</p></details>
+        </div>
+      </section>
+
+      <!-- ─────────────── OVERLAYS ─────────────── -->
+      <section id="overlays" class="docs-section">
+        <h2>Overlays <small>ポップアップ</small></h2>
+        <div class="demo">
+          <button class="moe-btn moe-btn--outline" data-moe-tip="Hi there! ♡">Hover me</button>
+          <button class="moe-btn moe-btn--outline" data-moe-tip="I'm below~" data-moe-tip-pos="bottom">Tooltip bottom</button>
+          <button class="moe-btn" data-open-dialog="demo-dialog">Open dialog</button>
+          <button class="moe-btn moe-tone-mint" data-toast="Saved successfully!" data-toast-tone="mint">Toast!</button>
+          <button class="moe-btn moe-tone-peach" data-toast="Hello from the toaster~" data-toast-tone="peach">Another toast</button>
+        </div>
+        <dialog class="moe-dialog" id="demo-dialog">
+          <form method="dialog">
+            <button class="moe-dialog__close" aria-label="Close">×</button>
+            <h3 class="moe-dialog__title">Are you sure? (・・;)</h3>
+            <p>This will make everything adorable. There's no going back.</p>
+            <div class="moe-row" style="justify-content:flex-end">
+              <button class="moe-btn moe-btn--ghost" value="cancel">Cancel</button>
+              <button class="moe-btn" value="ok" data-burst>Yes, please!</button>
+            </div>
+          </form>
+        </dialog>
+        <div class="demo">
+          <div class="moe-menu" role="menu" style="width: 220px">
+            <button class="moe-menu__item" role="menuitem">🍡 Edit profile</button>
+            <button class="moe-menu__item" role="menuitem">🎀 Change theme</button>
+            <button class="moe-menu__item" role="menuitem">🌙 Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────── MISC ─────────────── -->
+      <section id="misc" class="docs-section">
+        <h2>Bits &amp; bobs <small>こまもの</small></h2>
+        <div class="demo">
+          <span class="moe-avatar moe-avatar--sm"><moe-neko mood="wink" size="32"></moe-neko></span>
+          <span class="moe-avatar"><moe-neko mood="happy" size="44"></moe-neko></span>
+          <span class="moe-avatar moe-avatar--lg moe-avatar--ears moe-tone-lavender"><moe-neko mood="smug" size="64"></moe-neko><span class="moe-avatar__status"></span></span>
+          <div class="moe-avatar-group">
+            <span class="moe-avatar moe-tone-mint">A</span><span class="moe-avatar moe-tone-sora">B</span><span class="moe-avatar moe-tone-lemon">C</span><span class="moe-avatar">+3</span>
+          </div>
+        </div>
+        <div class="demo moe-stack">
+          <div class="moe-divider">♡</div>
+          <div class="moe-divider"></div>
+        </div>
+        <div class="demo">
+          <span>Press <kbd class="moe-kbd">Ctrl</kbd> + <kbd class="moe-kbd">K</kbd> to search, or run <code class="moe-code">pnpm moe</code>.</span>
+          <span>This is <span class="moe-marker">really important</span>, and this is <span class="moe-gradient-text moe-display">so pretty</span>.</span>
+        </div>
+        <div class="demo">
+          <table class="moe-table">
+            <thead><tr><th>Sweet</th><th>Kawaii</th><th>Price</th></tr></thead>
+            <tbody>
+              <tr><td>Strawberry daifuku</td><td>★★★★★</td><td>¥280</td></tr>
+              <tr><td>Melon pan</td><td>★★★★☆</td><td>¥180</td></tr>
+              <tr><td>Taiyaki</td><td>★★★★★</td><td>¥220</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo">
+          <span class="moe-sticker moe-anim-float">float</span>
+          <span class="moe-sticker moe-anim-bounce moe-tone-mint">bounce</span>
+          <span class="moe-sticker moe-anim-wiggle moe-tone-sora">wiggle</span>
+          <span class="moe-sticker moe-anim-twinkle moe-tone-lemon">twinkle</span>
+          <span class="moe-sticker moe-anim-jelly moe-tone-lavender">jelly (hover)</span>
+        </div>
+      </section>
+
+      <!-- ─────────────── COUNTER ─────────────── -->
+      <section id="counter" class="docs-section">
+        <h2>&lt;moe-counter&gt; <small>カウンター</small></h2>
+        <p>A <a href="https://github.com/journey-ad/Moe-Counter">Moe-Counter</a>-style counter where every digit is a little
+          tile — drawn entirely in code, so it works offline, scales crisply and recolours with your theme.</p>
+        <div class="demo moe-stack docs-counters" id="counter-themes" data-nocode></div>
+        <div class="demo">
+          <moe-counter value="1234567" theme="mochi"></moe-counter>
+        </div>
+        <div class="moe-card docs-playground">
+          <h3 class="moe-card__title">Playground ✦</h3>
+          <div class="docs-grid-4">
+            <label class="moe-field"><span class="moe-label">Value</span><input class="moe-input" id="pg-value" type="number" value="2026" min="0" /></label>
+            <label class="moe-field"><span class="moe-label">Theme</span><select class="moe-input" id="pg-theme"></select></label>
+            <label class="moe-field"><span class="moe-label">Tone</span><select class="moe-input" id="pg-tone"></select></label>
+            <label class="moe-field"><span class="moe-label">Pad</span><input class="moe-input" id="pg-pad" type="number" value="7" min="1" max="12" /></label>
+          </div>
+          <div class="docs-playground__out" id="pg-out"></div>
+          <pre class="moe-pre" data-lang="html"><code id="pg-code"></code></pre>
+          <div class="moe-row"><button class="moe-btn moe-btn--sm" id="pg-download">Download SVG</button></div>
+        </div>
+      </section>
+
+      <!-- ─────────────── LOGO ─────────────── -->
+      <section id="logo" class="docs-section">
+        <h2>&lt;moe-logo&gt; <small>ロゴ</small></h2>
+        <p>Chunky sticker lettering inspired by <a href="https://github.com/SAWARATSUKI/KawaiiLogos">KawaiiLogos</a> —
+          generated procedurally from any text: ink outline, white sticker border, gradient fill, gloss and sparkles.</p>
+        <div class="demo docs-logos">
+          <moe-logo text="TypeScript" sub="タイプスクリプト" tone="sora"></moe-logo>
+          <moe-logo text="Rustacean" sub="ラスト" tone="peach" deco="star"></moe-logo>
+          <moe-logo text="Hello!" tone="mint" deco="heart" bounce></moe-logo>
+          <moe-logo text="RAINBOW" rainbow bounce></moe-logo>
+        </div>
+        <div class="moe-card docs-playground">
+          <h3 class="moe-card__title">Logo maker ✦</h3>
+          <div class="docs-grid-4">
+            <label class="moe-field"><span class="moe-label">Text</span><input class="moe-input" id="lg-text" value="My Project" /></label>
+            <label class="moe-field"><span class="moe-label">Subtitle</span><input class="moe-input" id="lg-sub" value="マイ・プロジェクト" /></label>
+            <label class="moe-field"><span class="moe-label">Tone</span><select class="moe-input" id="lg-tone"></select></label>
+            <label class="moe-field"><span class="moe-label">Deco</span><select class="moe-input" id="lg-deco"><option>sparkle</option><option>heart</option><option>star</option><option>none</option></select></label>
+          </div>
+          <div class="moe-row">
+            <label class="moe-choice"><input class="moe-check" type="checkbox" id="lg-bounce" checked /> bounce</label>
+            <label class="moe-choice"><input class="moe-check" type="checkbox" id="lg-rainbow" /> rainbow</label>
+          </div>
+          <div class="docs-playground__out" id="lg-out"></div>
+          <pre class="moe-pre" data-lang="html"><code id="lg-code"></code></pre>
+          <div class="moe-row"><button class="moe-btn moe-btn--sm" id="lg-download">Download SVG</button></div>
+        </div>
+      </section>
+
+      <!-- ─────────────── NEKO ─────────────── -->
+      <section id="neko" class="docs-section">
+        <h2>&lt;moe-neko&gt; <small>ねこ</small></h2>
+        <p>Mochi the blob cat — an original mascot with eight moods. Use it in avatars, empty states and speech bubbles.</p>
+        <div class="demo docs-nekos" id="neko-moods" data-nocode></div>
+        <div class="demo">
+          <moe-neko mood="love" size="96"></moe-neko>
+          <moe-neko mood="sleepy" tone="sora" size="96"></moe-neko>
+          <moe-neko mood="smug" tone="lemon" size="96"></moe-neko>
+        </div>
+      </section>
+
+      <!-- ─────────────── STATUS ─────────────── -->
+      <section id="status" class="docs-section">
+        <h2>&lt;moe-status&gt; <small>エラー</small></h2>
+        <p>Adorable HTTP status illustrations for your error pages.</p>
+        <div class="demo docs-grid-2">
+          <moe-status code="404"></moe-status>
+          <moe-status code="500" tone="lavender"></moe-status>
+        </div>
+      </section>
+
+      <!-- ─────────────── FX ─────────────── -->
+      <section id="fx" class="docs-section">
+        <h2>Sparkles, kaomoji &amp; fx <small>キラキラ</small></h2>
+        <div class="demo">
+          <moe-sparkles><span class="moe-display" style="font-size:1.6rem">so shiny</span></moe-sparkles>
+          <span style="font-size:1.4rem"><moe-kaomoji mood="happy"></moe-kaomoji></span>
+          <span style="font-size:1.4rem"><moe-kaomoji mood="love"></moe-kaomoji></span>
+          <span style="font-size:1.4rem"><moe-kaomoji mood="sad"></moe-kaomoji></span>
+        </div>
+        <pre class="moe-pre" data-lang="js"><code>import { toast, burst, kaomoji } from 'uimoe';
+
+button.addEventListener('click', (e) =&gt; {
+  burst(e, { shapes: ['heart', 'star'], count: 14 });
+  toast(`Thanks! ${kaomoji('happy')}`, { tone: 'mint' });
+});</code></pre>
+      </section>
+
+      <!-- ─────────────── SVG ─────────────── -->
+      <section id="svg" class="docs-section">
+        <h2>SVG in Node <small>サーバー</small></h2>
+        <p>The renderers are DOM-free, so you can serve counters and logos as images — e.g. a README badge exactly like Moe-Counter.
+          A tiny reference server lives in <code class="moe-code">examples/counter-server.mjs</code>.</p>
+        <pre class="moe-pre" data-lang="js"><code>import { renderCounter, renderLogo } from 'uimoe/svg';
+
+const svg = renderCounter(1337, { theme: 'pixel', pad: 7, tone: 'mint' });
+res.setHeader('content-type', 'image/svg+xml');
+res.end(svg);</code></pre>
+        <pre class="moe-pre" data-lang="md"><code>![visitors](https://your-host/@my-repo?theme=mochi)</code></pre>
+      </section>
+
+      <footer class="docs-footer">
+        <moe-neko mood="wink" size="48"></moe-neko>
+        <p>uimoe is MIT licensed. Inspired by the spirit of
+          <a href="https://github.com/journey-ad/Moe-Counter">journey-ad/Moe-Counter</a> and
+          <a href="https://github.com/SAWARATSUKI/KawaiiLogos">SAWARATSUKI/KawaiiLogos</a> —
+          no artwork from either project is included; all art here is generated in code.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
