@@ -1,6 +1,8 @@
 # uimoe ♡ ゆい・もえ
 
-**A moe web UI library.** Pastel sticker components, a Moe-Counter-style hit counter, and kawaii logo lettering.
+**A moe web UI library.** · [Live demo ♡](https://metdxt.github.io/uimoe/)
+
+ Pastel sticker components, a Moe-Counter-style hit counter, and kawaii logo lettering.
 Plain CSS classes and standard custom elements, so it works with React, Vue, Svelte, htmx or a static HTML file.
 There are no runtime dependencies.
 

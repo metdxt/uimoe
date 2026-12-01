@@ -37,8 +37,10 @@
     "./uimoe.css": "./dist/uimoe.css"
   },
   "sideEffects": [
-    "./dist/uimoe.js",
-    "*.css"
+    "**/*.css",
+    "./src/index.ts",
+    "./src/elements/index.ts",
+    "./dist/uimoe.js"
   ],
   "scripts": {
     "dev": "vite --config vite.docs.config.ts",
@@ -55,5 +57,11 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "homepage": "https://metdxt.github.io/uimoe/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metdxt/uimoe.git"
   }
 }
