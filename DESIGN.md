@@ -107,7 +107,7 @@ Do not invent `--mint` modifiers per component.
 
 Pure renderers live in `src/svg/` and are **DOM-free** (run in Node, Bun, workers):
 return SVG strings, deterministic for the same input (use `rng(seed)` from util).
-They are exported from `src/svg/index.ts` (built as `uimoe/svg`). Elements in
+They are exported from `src/svg/index.ts` (built as `@metdxt/uimoe/svg`). Elements in
 `src/elements/` wrap them.
 
 - `renderCounter(value, opts)` / `<moe-counter value="1234" theme="mochi" pad="7" tone="sakura" size="48" animate storage-key="…">`

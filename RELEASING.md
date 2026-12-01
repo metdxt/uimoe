@@ -7,9 +7,14 @@ The published package is small (≈66 kB tarball) and contains only what a consu
 
 ## One-time setup
 
-The name **`uimoe` is unclaimed** on npm. If that changes, publish under a scope
-(`@yourname/uimoe`) by editing `name` in `package.json` and re-running the publish
-with `--access public`.
+The package is published as **`@metdxt/uimoe`**. The unscoped name `uimoe` was
+attempted first and npm rejected it (`403 … Package name too similar to existing
+package mime`); the scope sidesteps that similarity heuristic and is bound to the
+account, so it cannot collide later. Scoped packages always need
+`--access public` on the first publish.
+
+If you ever want an unscoped name, `moeui`, `uimoe-ui` and `uimoe-js` were free at
+the time of writing — but check the same similarity rule before committing to one.
 
 ```sh
 npm login                      # or: npm login --auth-type=web
@@ -59,12 +64,12 @@ npm init -y && npm i /path/to/uimoe-0.1.0.tgz vite typescript
 Then use it like a real consumer — the things worth re-checking are the ones that
 have broken before:
 
-1. `import 'uimoe/css'` + `import { toast } from 'uimoe'` in a Vite/Webpack app —
+1. `import '@metdxt/uimoe/css'` + `import { toast } from '@metdxt/uimoe'` in a Vite/Webpack app —
    styles arrive and `<moe-*>` elements upgrade.
 2. `npx tsc --noEmit` in the consumer project — the shipped `.d.ts` must not
    reference a `.css` file (that is why `src/index.ts` is CSS-free and
    `src/lib.ts` is the bundle entry).
-3. `import { renderCounter } from 'uimoe/svg'` in plain Node — no DOM required.
+3. `import { renderCounter } from '@metdxt/uimoe/svg'` in plain Node — no DOM required.
 
 ## Versioning
 
@@ -77,5 +82,5 @@ release notes, since people pin screenshots of it.
 
 - The docs demo (https://metdxt.github.io/uimoe/) is deployed separately by
   `pages.yml` and does not need a release.
-- CDN links work immediately: `https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.css`
-  and `https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.js`.
+- CDN links work immediately: `https://cdn.jsdelivr.net/npm/@metdxt/uimoe/dist/uimoe.css`
+  and `https://cdn.jsdelivr.net/npm/@metdxt/uimoe/dist/uimoe.js`.

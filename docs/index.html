@@ -82,9 +82,9 @@
         <h2>Getting started <small>はじめよう</small></h2>
         <p>Install from npm, import the stylesheet once, and import the module to register the
           <code class="moe-code">&lt;moe-*&gt;</code> elements. Everything else is plain HTML classes.</p>
-        <pre class="moe-pre" data-lang="sh"><code>npm i uimoe</code></pre>
-        <pre class="moe-pre" data-lang="js"><code>import 'uimoe/css';                 // all styles (≈ one file)
-import { toast, burst } from 'uimoe'; // registers &lt;moe-counter&gt;, &lt;moe-logo&gt;, …
+        <pre class="moe-pre" data-lang="sh"><code>npm i @metdxt/uimoe</code></pre>
+        <pre class="moe-pre" data-lang="js"><code>import '@metdxt/uimoe/css';                 // all styles (≈ one file)
+import { toast, burst } from '@metdxt/uimoe'; // registers &lt;moe-counter&gt;, &lt;moe-logo&gt;, …
 
 toast('Saved! ♡', { tone: 'mint' });</code></pre>
         <p>Add <code class="moe-code">class="moe"</code> to <code class="moe-code">&lt;body&gt;</code> for the dotted
@@ -446,7 +446,7 @@ toast('Saved! ♡', { tone: 'mint' });</code></pre>
           <span style="font-size:1.4rem"><moe-kaomoji mood="love"></moe-kaomoji></span>
           <span style="font-size:1.4rem"><moe-kaomoji mood="sad"></moe-kaomoji></span>
         </div>
-        <pre class="moe-pre" data-lang="js"><code>import { toast, burst, kaomoji } from 'uimoe';
+        <pre class="moe-pre" data-lang="js"><code>import { toast, burst, kaomoji } from '@metdxt/uimoe';
 
 button.addEventListener('click', (e) =&gt; {
   burst(e, { shapes: ['heart', 'star'], count: 14 });
@@ -459,7 +459,7 @@ button.addEventListener('click', (e) =&gt; {
         <h2>SVG in Node <small>サーバー</small></h2>
         <p>The renderers are DOM-free, so you can serve counters and logos as images — e.g. a README badge exactly like Moe-Counter.
           A tiny reference server lives in <code class="moe-code">examples/counter-server.mjs</code>.</p>
-        <pre class="moe-pre" data-lang="js"><code>import { renderCounter, renderLogo } from 'uimoe/svg';
+        <pre class="moe-pre" data-lang="js"><code>import { renderCounter, renderLogo } from '@metdxt/uimoe/svg';
 
 const svg = renderCounter(1337, { theme: 'pixel', pad: 7, tone: 'mint' });
 res.setHeader('content-type', 'image/svg+xml');

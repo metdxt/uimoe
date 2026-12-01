@@ -1,5 +1,5 @@
 {
-  "name": "uimoe",
+  "name": "@metdxt/uimoe",
   "version": "0.1.0",
   "description": "A moe / kawaii web UI library: pastel CSS components, sticker-style buttons, a Moe-Counter style hit counter and KawaiiLogos-inspired logo text \u2014 framework-agnostic, zero runtime dependencies.",
   "type": "module",

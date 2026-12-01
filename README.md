@@ -7,8 +7,8 @@ Plain CSS classes and standard custom elements, so it works with React, Vue, Sve
 There are no runtime dependencies.
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/uimoe/dist/uimoe.css">
-<script type="module" src="https://unpkg.com/uimoe"></script>
+<link rel="stylesheet" href="https://unpkg.com/@metdxt/uimoe/dist/uimoe.css">
+<script type="module" src="https://unpkg.com/@metdxt/uimoe/dist/uimoe.js"></script>
 
 <body class="moe" data-moe-theme="sakura">
   <moe-logo text="Hello!" sub="こんにちは" deco="sparkle" bounce></moe-logo>
@@ -32,25 +32,25 @@ There are no runtime dependencies.
 - **`<moe-neko>`**: Mochi, an original blob-cat mascot with 8 moods.
 - **`<moe-status>`**: cute HTTP status art for 404/500/… pages.
 - **fx**: `toast()`, `burst()` (heart/star particles), `<moe-sparkles>`, and `<moe-kaomoji>` / `kaomoji()`.
-- **SVG on the server**: `uimoe/svg` is DOM-free. You can serve counters as README badges the same way
+- **SVG on the server**: `@metdxt/uimoe/svg` is DOM-free. You can serve counters as README badges the same way
   Moe-Counter does (see `examples/counter-server.mjs`).
 
 ## Install
 
 ```sh
-npm i uimoe          # pnpm add uimoe / yarn add uimoe / bun add uimoe
+npm i @metdxt/uimoe   # or: pnpm add @metdxt/uimoe / yarn add / bun add
 ```
 
 ```js
-import 'uimoe/css';                    // the stylesheet (dist/uimoe.css)
-import { toast, burst } from 'uimoe';  // also registers every <moe-*> element
+import '@metdxt/uimoe/css';                    // the stylesheet (dist/uimoe.css)
+import { toast, burst } from '@metdxt/uimoe';  // also registers every <moe-*> element
 ```
 
 Or, with no build step at all:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.css">
-<script type="module" src="https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@metdxt/uimoe/dist/uimoe.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@metdxt/uimoe/dist/uimoe.js"></script>
 ```
 
 The stylesheet is a single ~75 kB file (≈13 kB gzipped). If you would rather
@@ -58,13 +58,13 @@ import pieces, the individual files are published too — no build needed, they 
 plain CSS with `@import`s:
 
 ```js
-import 'uimoe/styles/tokens.css';
-import 'uimoe/styles/button.css';      // just the one component
+import '@metdxt/uimoe/styles/tokens.css';
+import '@metdxt/uimoe/styles/button.css';      // just the one component
 ```
 
-**About the CSS import:** `import 'uimoe'` is JavaScript only. Bundlers cannot
+**About the CSS import:** `import '@metdxt/uimoe'` is JavaScript only. Bundlers cannot
 inject the stylesheet for you (Vite extracts library CSS), so always pair it with
-`import 'uimoe/css'` — or the `dist/uimoe.css` link above.
+`import '@metdxt/uimoe/css'` — or the `dist/uimoe.css` link above.
 
 Fonts are not bundled. uimoe looks best with the display font **Mochiy Pop One** and
 the body font **M PLUS Rounded 1c**; it falls back to system rounded fonts if they
@@ -97,7 +97,7 @@ Every component reads `--moe-*` custom properties (see [`src/styles/tokens.css`]
 ## SVG in Node / Bun / workers
 
 ```js
-import { renderCounter, renderLogo, renderNeko } from 'uimoe/svg';
+import { renderCounter, renderLogo, renderNeko } from '@metdxt/uimoe/svg';
 
 renderCounter(1337, { theme: 'pixel', pad: 7, tone: 'mint' }); // → '<svg …>'
 ```
