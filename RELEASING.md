@@ -35,6 +35,14 @@ git push --follow-tags                # publishes the tag; the workflow publishe
 `prepublishOnly` already runs `typecheck → test → build`, so a broken build
 cannot be published by accident.
 
+> **Provenance is a CI-only feature.** `npm publish --provenance` needs an OIDC
+> identity provider, so it only works inside a supported CI runner (GitHub Actions,
+> GitLab). Running it — or leaving `provenance: true` in `publishConfig` — on a
+> laptop fails with `EUSAGE Automatic provenance generation not supported for
+> provider: null`. That is why `publishConfig` only sets `access: public` and the
+> workflow passes `--provenance` itself. Publish from CI to get provenance, or
+> publish locally without it.
+
 Prefer letting CI do it: push a `v*` tag and `.github/workflows/publish.yml`
 runs the checks and publishes with a signed provenance statement
 (the “Published with provenance” badge on npm).

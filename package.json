@@ -1,7 +1,7 @@
 {
   "name": "uimoe",
   "version": "0.1.0",
-  "description": "A moe / kawaii web UI library: pastel CSS components, sticker-style buttons, a Moe-Counter style hit counter and KawaiiLogos-inspired logo text — framework-agnostic, zero runtime dependencies.",
+  "description": "A moe / kawaii web UI library: pastel CSS components, sticker-style buttons, a Moe-Counter style hit counter and KawaiiLogos-inspired logo text \u2014 framework-agnostic, zero runtime dependencies.",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -78,7 +78,6 @@
     "node": ">=18"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
