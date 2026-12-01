@@ -7,7 +7,7 @@ export default defineConfig({
     emptyOutDir: true,
     cssCodeSplit: false,
     lib: {
-      entry: { uimoe: 'src/index.ts', svg: 'src/svg/index.ts' },
+      entry: { uimoe: 'src/lib.ts', svg: 'src/svg/index.ts' },
       formats: ['es'],
       cssFileName: 'uimoe',
     },

@@ -38,16 +38,37 @@ There are no runtime dependencies.
 ## Install
 
 ```sh
-npm i uimoe
+npm i uimoe          # pnpm add uimoe / yarn add uimoe / bun add uimoe
 ```
 
 ```js
-import 'uimoe/css';                    // the stylesheet
+import 'uimoe/css';                    // the stylesheet (dist/uimoe.css)
 import { toast, burst } from 'uimoe';  // also registers every <moe-*> element
 ```
 
-The components look best with the display font **Mochiy Pop One** and the body font **M PLUS Rounded 1c**.
-uimoe falls back to system rounded fonts if they are missing:
+Or, with no build step at all:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/uimoe/dist/uimoe.js"></script>
+```
+
+The stylesheet is a single ~75 kB file (≈13 kB gzipped). If you would rather
+import pieces, the individual files are published too — no build needed, they are
+plain CSS with `@import`s:
+
+```js
+import 'uimoe/styles/tokens.css';
+import 'uimoe/styles/button.css';      // just the one component
+```
+
+**About the CSS import:** `import 'uimoe'` is JavaScript only. Bundlers cannot
+inject the stylesheet for you (Vite extracts library CSS), so always pair it with
+`import 'uimoe/css'` — or the `dist/uimoe.css` link above.
+
+Fonts are not bundled. uimoe looks best with the display font **Mochiy Pop One** and
+the body font **M PLUS Rounded 1c**; it falls back to system rounded fonts if they
+are missing:
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Mochiy+Pop+One&display=swap">
@@ -100,6 +121,7 @@ node scripts/screenshot.mjs docs/index.html shots/docs.png 1280 --full
 ```
 
 [DESIGN.md](DESIGN.md) describes the visual language, the token contract, and the component API.
+[RELEASING.md](RELEASING.md) covers publishing and how to smoke-test the packed tarball.
 
 ## Credits & licence
 

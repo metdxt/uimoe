@@ -1,5 +1,6 @@
 import './fonts.css';
 import './snapshot';
+import '../src/styles/index.css';
 import '../src/index';
 import './docs.css';
 import { burst, toast, renderCounter, renderLogo, counterThemes, toneNames, type LogoDeco } from '../src/index';

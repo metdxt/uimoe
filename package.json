@@ -17,8 +17,10 @@
   ],
   "files": [
     "dist",
+    "src/styles",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "DESIGN.md"
   ],
   "main": "./dist/uimoe.js",
   "module": "./dist/uimoe.js",
@@ -34,7 +36,9 @@
       "import": "./dist/svg.js"
     },
     "./css": "./dist/uimoe.css",
-    "./uimoe.css": "./dist/uimoe.css"
+    "./uimoe.css": "./dist/uimoe.css",
+    "./styles/*": "./src/styles/*",
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "**/*.css",
@@ -48,7 +52,9 @@
     "build:docs": "vite build --config vite.docs.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "shot": "node scripts/screenshot.mjs"
+    "shot": "node scripts/screenshot.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
+    "pack:dry": "npm pack --dry-run"
   },
   "devDependencies": {
     "@fontsource/m-plus-rounded-1c": "^5.3.0",
@@ -64,5 +70,15 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/metdxt/uimoe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/metdxt/uimoe/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
